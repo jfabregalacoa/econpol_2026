@@ -6,35 +6,38 @@ Borrador de trabajo, noviembre de 2026.
 
 ## Resumen ejecutivo
 
-El paper de Fábrega, Sajuria y Drobny sostiene que la reforma constitucional de 2005 **polarizó al Tribunal Constitucional** porque dio más cupos a los poderes políticos. Este documento revisa sus resultados de tres maneras: con sus datos y su método, con una base nueva armada desde fuentes oficiales del TC (1990–2026) y con otros dos estimadores de la ideología.
+El paper de Fábrega, Sajuria y Drobny sostiene que la reforma constitucional de 2005 **polarizó al Tribunal Constitucional** porque dio más cupos a los poderes políticos. Este documento revisa sus resultados de tres maneras: con sus datos y su método (el programa idealstan); con una base nueva armada desde fuentes oficiales del TC (1990–2026); y con otros dos programas para estimar la ideología de los ministros, basados en el modelo de Martin y Quinn, el estándar para cortes.
 
 **Qué pasa con cada hallazgo del paper**
 
 | Hallazgo del paper | ¿Se reproduce con sus datos y su método? | ¿Resiste otros métodos y la base nueva? | Veredicto |
 |---|---|---|---|
-| 1. La dispersión ideológica sube después de 2005 (su Figura 3) | **Sí** (×2,2) | **No.** Con Martin y Quinn no sube en ninguna base, salvo si se supone que los ministros casi no cambian de posición. Con idealstan sube con todos sus supuestos, pero el tamaño depende de ellos (×1,3 a ×4,0), y no sube si se usan solo las causas que existen antes y después de la reforma | **Depende del método** |
+| 1. La dispersión ideológica sube después de 2005 (su Figura 3) | **Sí** (la dispersión después de 2005 es 2,2 veces la de antes) | **No.** Con Martin y Quinn no sube en ninguna base, salvo si se supone que los ministros casi no cambian de posición. Con idealstan sube con todos sus supuestos y en todas las ventanas de años, pero el tamaño depende de ellos (×1,3 a ×4,0), y no sube si se usan solo las causas que existen antes y después de la reforma | **Depende del método** |
 | 2. La subida se concentra en los nombrados por políticos (su Tabla 2) | **Sí** (+2,60\*\*\*; el paper, +0,478\*\*\*) | **No.** Con Martin y Quinn cambia de signo, en las dos bases | **Depende del método**; es lo que produciría un simple cambio de escala |
 | 3. Los nombrados por el Ejecutivo quedan más lejos del mediano (su Tabla 3) | **Sí** (+1,82\*\*; el paper, +0,369\*\*) | **En parte.** El signo se repite en 3 de 4 combinaciones de base y método, pero solo es significativo en la base del paper | **Se sostiene en parte** |
 | 4. ... y eso ocurre "solo después de la reforma" | Su Tabla 3 no lo prueba: no incluye esa interacción | Al estimarla, no es significativa con ningún método ni base | **No demostrado** |
 | Mecanismo: la reputación ante el sector que nombró | El paper no lo prueba | El efecto del fin del mandato no aparece | **Sin apoyo** |
 
-**Lo nuevo: el Tribunal sí cambió en 2005, pero de otra forma.** Sin estimar ideología se puede medir con quién discrepa cada ministro. Antes de 2006, el lado político de quien nombró a dos ministros (derecha o izquierda) no predice si discrepan: un par de lados distintos discrepa tanto como uno del mismo lado. Desde 2006 sí lo predice. En los fallos con disidencia, los pares del mismo lado discrepan en el 30 a 35 % de sus votos, y los de lados distintos en el 54 a 61 % (Figura 13). El cambio es significativo en las dos bases y aparece también en las causas que existen antes y después de la reforma (sección 7.8).
+**Lo nuevo: el Tribunal sí cambió en 2005, pero de otra forma.** Sin estimar ideología se puede medir con quién discrepa cada ministro. Antes de 2006, el lado político de quien nombró a dos ministros (derecha o izquierda) no predice si discrepan: un par de lados distintos discrepa tanto como uno del mismo lado. Desde 2006 sí lo predice. En los fallos con disidencia, los pares del mismo lado discrepan en el 30 a 35 % de sus votos, y los de lados distintos en el 54 a 61 % (Figura 15). El cambio es significativo en las dos bases y aparece también en las causas que existen antes y después de la reforma (sección 7.8).
 
 **Conclusiones para el paper**
 
 1. **La réplica funciona: no hay error en el paper ni en nuestro código** (sección 7.4).
-2. **La evidencia que usa el paper es frágil.** El salto de la dispersión y la Tabla 2 dependen de cómo cada estimador conecta la escala de antes y después de 2005, y los datos anteriores a 2006 (de 2 a 10 fallos con disidencia por año) no alcanzan para fijarla. Los dos métodos coinciden en una cosa: cuanto menos se deja cambiar a los ministros, más grande el salto (secciones 7.5 a 7.7).
+2. **La evidencia que usa el paper es frágil.** El salto de la dispersión y la Tabla 2 dependen de cómo cada estimador conecta la escala de antes y después de 2005, y los datos anteriores a 2006 (de 2 a 10 fallos con disidencia por año) no alcanzan para fijarla. Los dos métodos coinciden en una cosa: cuanto menos se deja cambiar a los ministros, más grande el salto. Y no es cuestión de cuántos años se usan: la diferencia entre métodos se repite en todas las ventanas alrededor de 2005, desde 2003–2007 hasta la base completa, incluida 2000–2009, la que mejor se justifica en teoría (secciones 7.5 a 7.7).
 3. **La conclusión de fondo del paper sí tiene apoyo, con otra medida.** Desde la reforma, los ministros votan en bloques según el lado político de quien los nombró, y antes no. Esa medida no depende de ningún estimador. Conviene usarla como evidencia principal y presentar la dispersión de idealstan como complementaria, con sus supuestos a la vista.
 4. **Hay que matizar quién polariza.** El alineamiento es por lado político (derecha o izquierda), no por tipo de nominador: medido por pares, no hay un patrón que se repita en las dos bases que muestre que los nombrados por políticos cambiaron más que los de la Corte Suprema. El mecanismo reputacional (que el efecto crezca al final del mandato) no aparece.
-5. **Sugerencias concretas para el texto:**
-   - errores estándar que consideren que las posiciones son estimadas y que los mismos ministros se repiten en el tiempo (con ellos, la Tabla 2 pasa de p < 0,001 a p = 0,04 en la réplica);
-   - estimar la interacción Ejecutivo × reforma si se quiere afirmar "solo después de la reforma";
-   - no poner "quién lo nombró" dentro del modelo de ideología que después se usa para probar el efecto de quién lo nombró;
-   - publicar el código de la estimación.
+5. **Qué cambiaría en el paper** (detalle en la sección 8):
+   1. usar como evidencia principal el desacuerdo entre pares de ministros según el lado político de quien los nombró;
+   2. hablar de **alineamiento** (votar en bloques) más que de dispersión;
+   3. si se mantiene la dispersión, mostrarla con más de un estimador y varias ventanas de años, y explicar que muy pocos ministros cruzan la reforma;
+   4. controlar por el cambio en el tipo de causas (desde 2006 casi todo son inaplicabilidades);
+   5. corregir la inferencia: errores estándar que consideren que las posiciones son estimadas, la interacción Ejecutivo × reforma y sacar "quién lo nombró" del modelo de ideología;
+   6. probar el mecanismo reputacional o presentarlo como hipótesis;
+   7. usar la base actualizada hasta 2026 y publicar el código.
 
 **Para el ramo (modelo formal).** Las secciones 1 a 5 proponen un modelo de nominación y voto para el paper, con los modelos del curso. De sus predicciones (sección 6), ninguna encuentra apoyo robusto en la ideología estimada; lo que sí aparece, sin modelo de ideología, es que desde 2005 el Tribunal vota en bloques políticos. Tampoco se confirma la explicación alternativa de Pardow y Verdugo (2015): los académicos no resultan más activistas.
 
-**Cómo está organizado.** Las secciones 1 a 5 presentan el paper y el modelo formal. Cada parte del modelo va en tres pasos: **la idea**, en palabras; **formalmente**, con las ecuaciones; y **qué significa** para el paper y los datos. La sección 6 resume las predicciones y la sección 7, las pruebas con datos reales: la réplica (7.4), la comparación de métodos (7.5 y 7.6), las pruebas de sensibilidad (7.7), la medida sin modelo (7.8) y las predicciones del modelo (7.9 a 7.12). Las secciones 8 a 10 traen el balance, los límites y cómo reproducir todo.
+**Cómo está organizado.** Al final de la sección 1 hay un glosario con los términos técnicos que se usan en todo el documento. Las secciones 1 a 5 presentan el paper y el modelo formal. Cada parte del modelo va en tres pasos: **la idea**, en palabras; **formalmente**, con las ecuaciones; y **qué significa** para el paper y los datos. La sección 6 resume las predicciones y escribe las regresiones con que se prueban, y la sección 7, las pruebas con datos reales: la réplica (7.4), la comparación de métodos (7.5 y 7.6), las pruebas de sensibilidad (7.7), la medida sin modelo (7.8) y las predicciones del modelo (7.9 a 7.12). La sección 8 trae el balance y las propuestas de cambio para el paper; la 9, los límites; y la 10, cómo reproducir todo.
 
 ---
 
@@ -53,14 +56,14 @@ El paper sostiene que la reforma constitucional de 2005 polarizó al Tribunal Co
 | Corte Suprema | 3 | 3 |
 | Presidente | 1 | 3 |
 | Congreso | 1 (Senado, mayoría simple) | 4 (Senado y Cámara, dos tercios) |
-| COSENA | 2 | 0 |
+| COSENA (Consejo de Seguridad Nacional) | 2 | 0 |
 
 **Lo que encontró:**
 
-1. La dispersión ideológica sube después de 2005.
-2. La subida se concentra en los nombrados por poderes políticos (diferencias en diferencias contra la Corte Suprema).
+1. La dispersión ideológica sube después de 2005 (su Figura 3).
+2. La subida se concentra en los nombrados por poderes políticos, comparados con los de la Corte Suprema (su Tabla 2, una diferencias en diferencias).
 3. Después de 2005, los más lejanos del mediano son los nombrados por el Ejecutivo y el Legislativo.
-4. El efecto lo genera el **Ejecutivo**; el del Legislativo no es significativo.
+4. El efecto lo genera el **Ejecutivo**; el del Legislativo no es significativo (su Tabla 3).
 
 ### La explicación alternativa: Pardow y Verdugo (2015)
 
@@ -71,6 +74,25 @@ En *"El Tribunal Constitucional chileno y la reforma de 2005. Un enroque entre j
 - **No hay modelo formal.** El argumento no tiene jugadores, utilidades ni equilibrio.
 - **La prueba no distingue mecanismos.** La distancia de un ministro al mediano puede venir de *a quién se nombró* (selección) o de *cómo vota una vez adentro* (incentivos).
 - **No descarta a Pardow y Verdugo.** La reforma y el cambio de carrera ocurrieron al mismo tiempo.
+
+### Conceptos que se usan en el documento
+
+- **Tribunal Constitucional (TC).** Revisa si las leyes y otras normas respetan la Constitución. Sus integrantes se llaman **ministros**.
+- **Fallo con disidencia.** Sentencia en que al menos un ministro vota distinto de la mayoría. Solo estos fallos sirven para ubicar a los ministros: en un fallo unánime todos votan igual y no se aprende quién está cerca de quién.
+- **Inaplicabilidad.** Causa en que se pide no aplicar una ley a un caso concreto porque sería inconstitucional. Desde 2006 la resuelve el TC (antes, la Corte Suprema), y es casi todo lo que el TC falla desde entonces. Muchas vienen en **series**: decenas de casos casi idénticos.
+- **Ideología estimada (punto ideal).** Un número que ubica a cada ministro en un eje, de modo que los ministros que votan juntos quedan cerca. En este documento, positivo es derecha. Se obtiene con un **modelo IRT** (de "teoría de respuesta al ítem"), que trata cada fallo como una pregunta y cada voto como una respuesta.
+- **IRT dinámico.** Un modelo IRT en que la posición de cada ministro puede cambiar de un año a otro, poco a poco (un "paseo aleatorio"). Cuánto puede cambiar es un supuesto del modelo (la **varianza del paseo**).
+- **Escala y anclas.** Los votos solo dicen quién está cerca de quién, no dónde está el cero ni cuánto mide una unidad. Para fijarlo, se fija la posición de dos **anclas**: Aróstica a la derecha y García Pino a la izquierda.
+- **Martin y Quinn, emIRT, MCMCpack, idealstan.** El modelo de Martin y Quinn (2002) es el estándar para estimar la ideología de jueces. **emIRT** y **MCMCpack** son dos programas que lo estiman. **idealstan** es otro programa, con otra forma de fijar la escala; es el que usó el paper.
+- **Mediano y distancia al mediano.** El mediano es el ministro del medio en un año dado. La distancia al mediano de un ministro mide cuán lejos del centro del Tribunal vota.
+- **Dispersión.** La desviación estándar de las posiciones de los ministros en un año: cuánto se separan entre sí. Más dispersión es un Tribunal más polarizado en el sentido del paper.
+- **Nombrados por políticos.** Ministros nombrados por el Presidente o el Congreso. Se comparan con los nombrados por la Corte Suprema.
+- **Lado político de quien nombró.** Derecha o izquierda, según la coalición del Presidente o el partido que impulsó al ministro en el Congreso. Los nombrados por la Corte Suprema y el Cosena no tienen lado.
+- **Base del paper y base nueva.** La base del paper fue codificada a mano en 2016 (1990–2016). La base nueva se armó en este proyecto desde las fuentes oficiales del TC (1990–2026).
+- **Diferencias en diferencias.** Compara cuánto cambia un grupo antes y después de un hecho con cuánto cambia otro grupo en el mismo período. Si los dos cambian igual, el hecho no afectó a uno más que al otro.
+- **Significativo, p y asteriscos.** El valor p es la probabilidad de ver un efecto así de grande si en realidad no hubiera efecto. Se suele llamar significativo a p < 0,05; \* es p < 0,1, \*\* es p < 0,05 y \*\*\* es p < 0,01.
+- **Reglas de Rubin.** Las posiciones son estimaciones, no datos exactos. Estas reglas suman esa incertidumbre a los errores estándar: se repite el cálculo con muchas versiones posibles de las posiciones y se combina el resultado.
+- **Convergencia (R-hat, Geweke).** MCMCpack e idealstan estiman por simulación (MCMC), y sus resultados valen solo si la simulación llegó a estabilizarse. El **R-hat** compara dos simulaciones independientes: bajo 1,1 indica que llegaron al mismo lugar. **Geweke** compara el inicio y el final de una simulación: si se estabilizó, cerca del 5 % de los parámetros sale distinto por azar.
 
 ---
 
@@ -98,7 +120,7 @@ Con las mismas preferencias, reglas distintas producen ministros distintos: $x^*
 
 ### Formalmente
 
-Hay una dimensión ideológica. Cada nominador $k$ tiene un ideal $x_k$ y obtiene $u_k(\theta) = -(\theta - x_k)^2$ si nombra a alguien en $\theta$, o $-c$ si el cupo queda vacante.
+Hay una dimensión ideológica. Cada nominador $k$ tiene un ideal $x_k$ y obtiene $u_k(\theta) = -(\theta - x_k)^2$ si nombra a alguien en $\theta$, o $-c$ si el cupo queda vacante. Es decir, cada nominador pierde más mientras más lejos de él está el nombrado, y $c$ es lo que le cuesta dejar el cupo vacío.
 
 **Presidente (agenda sin veto):**
 
@@ -108,7 +130,7 @@ $$\boxed{\theta_P^* = x_P}$$
 
 $$\boxed{\theta_{CS}^* = m_{CS}}$$
 
-**Congreso, un cupo con dos tercios.** Los bloques están en $x_A = \bar x + h$ y $x_B = \bar x - h$. Le toca proponer a $A$, y $B$ acepta si $|\theta - x_B| \le \sqrt c$. Entonces
+**Congreso, un cupo con dos tercios.** Hay dos bloques, ninguno con dos tercios por sí solo. Están en $x_A = \bar x + h$ y $x_B = \bar x - h$: $\bar x$ es el punto medio entre ellos y $h$ mide cuán separados están. Le toca proponer a $A$, y $B$ acepta si $|\theta - x_B| \le \sqrt c$. Entonces
 
 $$\boxed{\theta_1^* = \min\{x_A,\; x_B + \sqrt c\}}$$
 
@@ -122,9 +144,11 @@ Como $\sqrt{c-h^2} \ge \sqrt c - h$ siempre que haya acuerdo, **el paquete produ
 
 ### Qué significa
 
-- **Proposición 1:** la reforma aumenta la dispersión si los presidentes que nombran se alternan entre bloques y si bloquear en el Congreso es caro ($c$ alto).
-- **Proposición 2:** después de 2005, la distancia al mediano sigue el orden $\delta_{Presidente} \ge \delta_{Congreso} \ge \delta_{CS}$.
-- **Proposición 3:** para que la diferencias en diferencias del paper sea positiva, los presidentes de 1990–2005 deben haber nombrado ministros relativamente moderados (Anexo A).
+**Proposición 1. La reforma aumenta la dispersión, pero solo bajo dos condiciones.** Antes de 2005, de los 7 ministros solo 2 los nombraban actores políticos; después, 7 de 10. Como el Presidente nombra a alguien igual a él, cada Presidente pone ministros en su propio punto ideal. Si los presidentes que nombran se **alternan** entre derecha e izquierda, el Tribunal termina con ministros de los dos extremos, y la dispersión sube. Si gobierna siempre la misma coalición, los nombrados se parecen entre sí y la dispersión no tiene por qué subir. En el Congreso pasa algo parecido: si bloquear un nombramiento es **caro** ($c$ alto, por ejemplo porque dejar el cupo vacío paraliza al Tribunal), los bloques se ponen de acuerdo en paquetes y cada uno pone a uno de los suyos (ver la fórmula del paquete). Una consecuencia que el paper no discute: entre 1990 y 2010 gobernó siempre la Concertación, así que la alternancia en los nombramientos del Presidente empieza recién en 2010. Según el modelo, el efecto de la reforma no tendría por qué verse completo en 2006; debería crecer a medida que se alternan los gobiernos y se negocian paquetes en el Congreso.
+
+**Proposición 2. Después de 2005, los nombrados por el Presidente quedan más lejos del centro que los del Congreso, y estos más lejos que los de la Corte Suprema.** El Presidente nombra sin que nadie pueda vetarlo, así que elige exactamente a quien quiere. El Congreso necesita dos tercios, así que el bloque contrario puede vetar a un candidato muy extremo, y el nombrado sale más moderado (salvo en paquetes). La Corte Suprema elige al candidato que prefiere su mediana interna; el modelo supone que ese candidato está cerca del centro del Tribunal. En símbolos, $\delta_{Presidente} \ge \delta_{Congreso} \ge \delta_{CS}$, donde $\delta$ es la distancia al mediano del Tribunal. Es lo que mide la Tabla 3 del paper (sección 7.4).
+
+**Proposición 3. La prueba del paper (diferencias en diferencias) solo sale positiva si los presidentes de 1990–2005 nombraron moderados.** La prueba compara cuánto se alejan del centro los nombrados por políticos después de la reforma, respecto de los nombrados por la Corte Suprema. Si antes de 2005 los pocos nombrados por políticos ya eran extremos, la reforma no los hace más extremos: solo hay más de ellos. Entonces la diferencia en diferencias puede ser cero aunque el Tribunal sí se haya polarizado. La simulación del Anexo A lo ilustra. Esto importa para leer los resultados: que la prueba del paper no salga significativa (sección 7.9) no basta para decir que la reforma no tuvo efecto.
 
 ---
 
@@ -149,11 +173,15 @@ $$
 - **Reputación.** $\Delta\rho = +1$ si acoger agrada a su audiencia.
 - **Horizonte.** $\beta^{T_i-t}$ crece al acercarse el fin del mandato $T_i$, como en Dal Bó y Rossi.
 
+Los demás símbolos: $a_j$ y $r_j$ son las posiciones de lo que resulta si el Tribunal acoge o rechaza el caso $j$; $R$ es cuánto vale la reputación para la carrera futura del ministro; $\beta < 1$ descuenta el futuro (lo lejano pesa menos); $t$ es el año del fallo; y $\varepsilon_{ij}$ recoge todo lo demás que influye en el voto.
+
 ### Qué significa
 
-- **Proposición 4:** los nombrados por políticos votan como si estuvieran más cerca de su bloque.
-- **Proposición 5:** el empuje es mayor en los nombrados por el Congreso, que llegan moderados por el veto.
-- **Proposición 6:** el empuje **crece hacia el final del mandato**.
+**Proposición 4. Los nombrados por políticos votan como si estuvieran más cerca de su bloque de lo que en verdad están.** Su preferencia los ubica en $\theta_i$, pero en los casos que le importan a su sector, la reputación los empuja a votar como ese sector quiere. Visto desde afuera, votan como alguien más extremo. Los nombrados por la Corte Suprema reciben el empuje contrario: hacia el consenso.
+
+**Proposición 5. Ese empuje pesa más en los nombrados por el Congreso.** Los nombrados por el Presidente ya votan como su sector porque fueron elegidos exactamente por eso, así que la reputación les agrega poco. Los nombrados por el Congreso llegan moderados por el veto del otro bloque (Proposición 2), así que la reputación tiene más espacio para moverlos hacia su sector.
+
+**Proposición 6. El empuje crece hacia el final del mandato.** La reputación sirve para la carrera que viene después del Tribunal (un cargo de gobierno, una candidatura, un estudio de abogados). Mientras más cerca está el fin del mandato, más cerca está ese futuro y más pesa ($\beta^{T_i-t}$ aumenta cuando $t$ se acerca a $T_i$). Es la misma lógica de Dal Bó y Rossi para los políticos. Es la predicción que mejor distingue el mecanismo reputacional de otras explicaciones: la selección (a quién se nombró) se fija el día del nombramiento y no cambia con el horizonte; la reputación sí. Se prueba en la sección 7.12 (P4).
 
 ---
 
@@ -166,6 +194,11 @@ $$
 $$
 
 La selección se fija el día del nombramiento; la reputación cambia con el horizonte del mandato. Por eso **la posición tiene que poder cambiar de un año a otro**, y por eso se usa un **IRT dinámico** (sección 7.3).
+
+**Qué significa.** La ideología estimada de un ministro no es "lo que piensa": es cómo vota, que mezcla lo que piensa con los incentivos que enfrenta. Para el paper, esto tiene dos consecuencias:
+
+- Si los nombrados por políticos aparecen más lejos del centro, puede ser porque se nombró a gente más extrema (selección, etapa 1) o porque gente moderada vota de forma más extrema para cuidar su reputación (etapa 2). Las pruebas del paper no separan las dos cosas.
+- Para separarlas, sirve el horizonte del mandato: si un ministro se va corriendo a medida que se acerca el fin de su mandato, eso no puede ser selección, porque la selección ya ocurrió. Esa es la prueba P4 (sección 7.12).
 
 ---
 
@@ -181,6 +214,61 @@ La selección se fija el día del nombramiento; la reputación cambia con el hor
 | **P3** | ¿Pesa más quién nombró o la carrera del ministro? | Quién nombró (paper) o la carrera (Pardow y Verdugo) | **Depende de la base.** Los académicos no son más activos, como afirman Pardow y Verdugo |
 | **P4** | ¿Los nombrados por políticos se alejan del mediano al final del mandato? | Sí (reputación) | **No**, con emIRT y con MCMCpack, se agrupen o no las series |
 | — | ¿Los paquetes del Congreso producen nombrados más extremos? | Sí | No se puede probar: casi todos fueron en paquete |
+
+### Cómo se prueba cada predicción: las regresiones
+
+Todas las pruebas comparan grupos de ministros antes y después de la reforma. Notación común:
+
+- $i$ es un ministro, $t$ un año y $c$ un fallo.
+- $\hat\theta_{it}$ es la posición ideológica estimada del ministro $i$ en el año $t$ (sección 7.3), y $m_t$ es la del ministro mediano de ese año.
+- $D_i = 1$ si al ministro lo nombró un poder político (el Presidente o el Congreso) y $0$ si lo nombró la Corte Suprema. $E_i$ y $L_i$ distinguen al Ejecutivo y al Legislativo ($D_i = E_i + L_i$).
+- $R_i = 1$ si el ministro fue nombrado en 2006 o después, y $\text{Post}_t = 1$ si el año es 2006 o posterior.
+- $\delta_i = |\hat\theta_{i,t_0} - m_{t_0}|$ es la **distancia al mediano** del ministro en su primer año en el Tribunal ($t_0$).
+- $e$ es el error. Salvo que se diga otra cosa, los errores estándar están agrupados por ministro, porque el mismo ministro aparece varias veces. Cuando la variable depende de $\hat\theta$, se suma la incertidumbre de la estimación con las **reglas de Rubin**: se repite la regresión con muchas muestras de la posterior, se promedian los coeficientes y la varianza suma la de cada regresión más la variación entre ellas.
+
+**Tabla 2 del paper: la dispersión de cada grupo.** Para cada año $t$ y grupo $g$ (nombrados por políticos o el resto), $s_{gt}$ es la desviación estándar de $\hat\theta_{it}$ entre los ministros de ese grupo que votan ese año. Con 27 años y 2 grupos hay 54 observaciones:
+
+$$s_{gt} = a + b\,T_g + c\,\text{Post}_t + d\,T_g\,\text{Post}_t + e_{gt}$$
+
+$T_g = 1$ para los nombrados por políticos (o solo por el Ejecutivo, en la segunda columna). $d > 0$ significa que la dispersión de los nombrados por políticos sube más que la del resto después de la reforma. El paper la estima con errores estándar clásicos, como si los 54 datos fueran independientes y exactos.
+
+**Tabla 3 del paper: la distancia al mediano.** Una observación por ministro:
+
+$$\text{M1: } \delta_i = a + b\,D_i + e_i \qquad \text{M4: } \delta_i = a + b\,E_i + c\,R_i + e_i \qquad \text{M5: } \delta_i = a + b\,E_i + c\,L_i + g\,R_i + e_i$$
+
+$b > 0$ en M4 y M5 significa que los nombrados por el Ejecutivo quedan más lejos del mediano que el resto. Ningún modelo incluye $E_i \times R_i$, así que la tabla no dice si eso cambia con la reforma.
+
+**P1 y ecuación 4 del paper: ¿la reforma alejó del mediano a los nombrados por políticos?** Con los nombrados por políticos y por la Corte Suprema:
+
+$$\delta_i = a + b\,R_i + c\,D_i + d\,R_i D_i + e_i$$
+
+$d > 0$ es la predicción: después de la reforma, la diferencia de distancia entre nombrados por políticos y por la Corte Suprema crece.
+
+**P2: ¿disienten más los nombrados por políticos después de la reforma?** $\text{dis}_{it}$ es la proporción de votos del ministro $i$ en el año $t$ en que votó contra la mayoría; $\gamma_t$ es un efecto de cada año, que absorbe lo que le pasa a todo el Tribunal ese año:
+
+$$\text{dis}_{it} = b_1\,D_i + b_2\,D_i\,\text{Post}_t + \gamma_t + e_{it}$$
+
+$b_2 > 0$ es la predicción.
+
+**P3: ¿pesa más quién nombra o la carrera?** $A_i = 1$ si el ministro no es juez de carrera (académico o abogado). Con $y_{it}$ = disidencia o activismo (votar por acoger más que el resto del Tribunal):
+
+$$y_{it} = b_1\,A_i + b_2\,D_i + \gamma_t + e_{it}$$
+
+Pardow y Verdugo predicen $b_1 > 0$ en activismo; el paper, $b_2 > 0$.
+
+**P4: el horizonte del mandato.** $F_{it}$ son los años que le faltan al ministro para terminar su mandato, y $d_{it} = |\hat\theta_{it} - m_t|$ su distancia al mediano ese año. Con un efecto de cada ministro ($\alpha_i$) y de cada año ($\gamma_t$):
+
+$$y_{it} = \alpha_i + \gamma_t + \beta\,F_{it} D_i + \beta_2\,F_{it} D_i\,\text{Post}_t + e_{it}$$
+
+$y_{it}$ es la disidencia o la distancia $d_{it}$. $\beta < 0$ significa que los nombrados por políticos se alejan del mediano (o disienten más) a medida que se acerca el fin del mandato, comparados con los de la Corte Suprema, que es la predicción reputacional (Proposición 6). $F_{it}$ solo no aparece porque ya lo absorben $\alpha_i$ y $\gamma_t$.
+
+**Quién discrepa con quién (sección 7.8).** Una observación por par de ministros $(i, j)$ en cada fallo $c$; $z_{ijc} = 1$ si votan distinto. $X_{ij} = 1$ si quienes los nombraron son de lados políticos distintos (derecha e izquierda):
+
+$$z_{ijc} = a + b\,X_{ij} + g\,\text{Post}_c + d\,X_{ij}\,\text{Post}_c + e_{ijc}$$
+
+$b$ es la brecha entre pares de lados distintos y del mismo lado antes de 2006, y $d$ cuánto crece después. Los errores estándar se agrupan por fallo.
+
+**Dispersión antes y después (secciones 7.5 y 7.7).** No es una regresión: es la desviación estándar de $\hat\theta_{it}$ entre los ministros que votan cada año, promediada en los años desde 2006 y dividida por el promedio de los años hasta 2005.
 
 ---
 
@@ -206,7 +294,7 @@ Además exigía los dos apellidos, y en los años noventa las sentencias nombran
 | Fallos con disidencia en la base nueva | 20 | **58** (la del paper tiene 54) |
 | Disidencias de la base del paper que también capta la nueva | 15 de 85 (18 %) | **43 de 85 (51 %)** |
 
-La versión nueva también encuentra 42 disidencias que la base del paper no tiene. En una muestra revisada a mano, casi todas están efectivamente en el texto de la sentencia. Las diferencias que quedan vienen sobre todo de **disidencias parciales**, que cada base codifica distinto; se cuentan como disidencia (`DISIDENCIAS_PARCIALES <- TRUE`). El acuerdo general con la base del paper queda en 79,6 % (kappa 0,513).
+La versión nueva también encuentra 42 disidencias que la base del paper no tiene. En una muestra revisada a mano, casi todas están efectivamente en el texto de la sentencia. Las diferencias que quedan vienen sobre todo de **disidencias parciales**, que cada base codifica distinto; se cuentan como disidencia (`DISIDENCIAS_PARCIALES <- TRUE`). El acuerdo general con la base del paper queda en 79,6 % de los votos (kappa 0,513; el kappa descuenta el acuerdo que se daría por azar: 0 es azar y 1 es acuerdo perfecto, así que 0,5 es un acuerdo moderado).
 
 **Fechas imposibles.** El buscador del TC fecha mal algunos fallos. El rol se asigna al ingresar la causa y crece cada año, y un fallo no puede dictarse antes de ingresar. Sin embargo, el rol 15308 (de alrededor de 2024) aparece dictado en 2011, el 2690 (de alrededor de 2014) en 2007 y el 13081 (de alrededor de 2022) en 2018. Con esas fechas, el IRT dinámico ponía a ministros en años en que no estaban en el Tribunal: por ejemplo, ocho ministros de 2024 votando en 2011, y a las anclas (Aróstica y García Pino) votando en 2007.
 
@@ -233,11 +321,11 @@ $$
 \theta_{i,t} = \theta_{i,t-1} + \eta_{it}, \qquad \Pr(\text{acoger}_{ij}) = \Phi(\alpha_j + \beta_j\theta_{i,t(j)})
 $$
 
-Es la ecuación de voto de la sección 4 (con $\beta_j\theta_i + \alpha_j$ en lugar de $2(a_j - r_j)(\theta_i - m_j)$) más un paseo aleatorio que conecta los años. Las tres versiones estiman **el mismo modelo**; difieren en cómo se calcula y en cómo se fija la escala.
+Aquí $\eta_{it}$ es el cambio aleatorio de la posición de un año a otro (su varianza es la **varianza del paseo**), $\Phi$ convierte un número en una probabilidad, $\alpha_j$ mide cuán fácil es acoger el caso $j$ y $\beta_j$ (la **discriminación**) mide cuánto separa ese caso a los ministros según su posición. Es la ecuación de voto de la sección 4 (con $\beta_j\theta_i + \alpha_j$ en lugar de $2(a_j - r_j)(\theta_i - m_j)$) más un paseo aleatorio que conecta los años. Las tres versiones estiman **el mismo modelo**; difieren en cómo se calcula y en cómo se fija la escala.
 
 | | emIRT | MCMCpack | idealstan |
 |---|---|---|---|
-| Qué es | Martin y Quinn, aproximación variacional (Imai, Lo y Olmsted 2016) | Martin y Quinn por MCMC (muestreo de Gibbs) | IRT dinámico por MCMC con Stan (Kubinec); **el método del paper** |
+| Qué es | Martin y Quinn, con un cálculo aproximado y rápido (Imai, Lo y Olmsted 2016) | Martin y Quinn por simulación (MCMC) | IRT dinámico por MCMC con Stan (Kubinec); **el método del paper** |
 | Entrega | Una posición por ministro-año | Miles de posiciones posibles por ministro-año (la incertidumbre) | Igual que MCMCpack |
 | Varianza del paseo aleatorio | Fija: $\omega^2 = 0{,}1$, la de Martin y Quinn | Fija: 0,1, igual que emIRT | Se estima para cada ministro, con una previa que la mantiene chica (en promedio, una desviación de 0,1 por año, en una escala con anclas en ±2) |
 | Discriminación de cada fallo | Libre (previa normal) | Libre (previa normal) | **Acotada entre −1 y 1** (versión 1.0 del paquete) |
@@ -282,7 +370,7 @@ Las anclas son las mismas en todos: Aróstica (derecha) y García Pino (izquierd
 
 **Desde aquí, "MCMCpack en la base nueva" es la versión con anclas fijas.** En la base del paper se mantiene la versión con anclas solo con signo, que convergió.
 
-En idealstan, el tamaño efectivo de muestra mínimo es bajo en algunos parámetros (14 a 305), suficiente para medianas y desviaciones estándar por año, pero más iteraciones darían intervalos más precisos.
+En idealstan, el tamaño efectivo de muestra mínimo (cuántas simulaciones independientes equivalen a las que se hicieron) es bajo en algunos parámetros (14 a 305), suficiente para medianas y desviaciones estándar por año, pero más iteraciones darían intervalos más precisos.
 
 **W-NOMINATE** (el método del laboratorio del capítulo 4) se intentó como comparación, y con estos datos da resultados internamente inconsistentes: clasifica más votos de los que cada ministro emitió. Con el ejemplo del propio paquete funciona bien. La razón probable es que W-NOMINATE supone un parlamento donde todos votan en el mismo período, y en el TC los ministros se reemplazan a lo largo de décadas. No se usa.
 
@@ -297,7 +385,7 @@ Esta sección responde una pregunta previa a cualquier crítica: **si nuestros r
 | | Paper | Réplica, con covariable (como el paper) | Réplica, sin covariable |
 |---|---|---|---|
 | Votos / fallos / ministros | 11.013 / 1.265 / 40 | 11.047 / 1.270 / 39 | igual |
-| Validación (correlación con el lado político) | 0,56 | **0,57** | 0,39 |
+| Validación (correlación entre la posición estimada y que al ministro lo haya nombrado la derecha) | 0,56 | **0,57** | 0,39 |
 | Dispersión, 1990–2005 → 2006–2016 (su Figura 3) | sube | 2,16 → 4,75 (×2,2) | 2,10 → 4,38 (×2,1) |
 | **Tabla 2**, Ejecutivo + Legislativo (tratado × reforma) | +0,478*** | **+2,60*** ** | +2,14*** |
 | **Tabla 2**, solo Ejecutivo | +0,530** | **+3,37*** ** | +1,57** |
@@ -409,7 +497,12 @@ Calculada así, la dispersión de MCMCpack en la base nueva antes de 2006 es alg
 
 **Figura 10.** Dispersión por año con MCMCpack, con su intervalo de 95 %, en la base del paper y en la base nueva (anclas fijas).
 
-**Qué significa.** Con los mismos datos, idealstan dice que la dispersión se duplicó o triplicó en 2005 y Martin y Quinn dice que no cambió, en las dos bases. La sección siguiente muestra de dónde viene la diferencia.
+**Qué significa.** Este es el resultado central del paper (su Figura 3): después de la reforma, los ministros quedaron más separados entre sí. Con los mismos votos, la respuesta depende del programa con que se estime la ideología:
+
+- con idealstan, el programa del paper, la dispersión se duplica o triplica después de 2005, en las dos bases;
+- con los dos programas de Martin y Quinn, emIRT y MCMCpack, la dispersión queda igual o baja, en las dos bases.
+
+Como los datos son los mismos, la diferencia no puede venir de los votos: viene de algo que hace cada programa. Por eso el resultado principal del paper no se puede dar por establecido solo con idealstan. La sección 7.6 muestra qué hace distinto cada programa, y la 7.7 pone a prueba cuál de los dos podría estar equivocado.
 
 ### 7.6 Por qué los métodos discrepan: la escala entre épocas
 
@@ -463,9 +556,18 @@ Desde 2006 todos los métodos producen una escala izquierda-derecha razonable. *
 
 **Los datos no permiten decidir cuál de los dos tiene razón**, porque antes de 2006 hay muy poca información para conectar las épocas. Lo que sí se puede afirmar: **el resultado principal del paper depende de una decisión de estimación**, no de un patrón que aparezca con cualquier método. La sección 7.7 pone a prueba las dos sospechas.
 
+**Qué significa, en palabras.** Una comparación ayuda. Imagine medir la estatura de dos grupos de personas con reglas distintas, una en cada pieza, y que la única forma de saber cuánto mide cada regla sea una persona que pasa de una pieza a la otra. Si esa persona es una sola, y además pudo haber crecido entre una medición y otra, no se puede saber si el segundo grupo es más alto o si la segunda regla es más corta. Eso pasa aquí:
+
+- **Dentro de cada época, todos los métodos ordenan a los ministros igual.** Nadie discute quién está a la izquierda de quién en 2010.
+- **Entre épocas, la comparación depende de muy pocos ministros** que votaron antes y después de 2005, y de cuánto se supone que cambiaron.
+- **idealstan supone que cambiaron poco y fija la escala solo con dos anclas** que recién votan desde 2010. Resultado: antes de 2006 usa una unidad más chica y la dirección al revés, y la dispersión "salta".
+- **Martin y Quinn mantiene la dispersión parecida entre años.** Resultado: no hay salto.
+
+Para el paper, significa que su Figura 3 y su Tabla 2 son tan confiables como el supuesto con que idealstan conecta las épocas, y ese supuesto no se puede comprobar con estos datos.
+
 ### 7.7 ¿De qué depende el salto? Pruebas de sensibilidad
 
-La sección anterior deja dos sospechas abiertas: que Martin y Quinn **esconda** un salto real por suponer que los ministros cambian poco, o que idealstan lo **invente** por la forma en que fija su escala. Aquí se ponen a prueba las dos, más una tercera: que el salto venga de que la reforma también cambió el **tipo de causas** que llegan al TC. Los scripts están en `modelo/robustez_metodos/` (sección 10).
+La sección anterior deja dos sospechas abiertas: que Martin y Quinn **esconda** un salto real por suponer que los ministros cambian poco, o que idealstan lo **invente** por la forma en que fija su escala. Aquí se ponen a prueba las dos, más otras dos explicaciones posibles: que el salto venga de que la reforma también cambió el **tipo de causas** que llegan al TC, o de **cuántos años** se usan para estimar. Los scripts están en `modelo/robustez_metodos/` (sección 10).
 
 En todas las pruebas, la medida es la misma: la dispersión media por año en 2006–2016 dividida por la de 1990–2005 (el período del paper, en las dos bases). Un valor sobre 1 es un salto. Como se calcula siempre igual, la versión de base de cada método puede diferir un poco de la tabla de la sección 7.5.
 
@@ -512,12 +614,57 @@ En todas las pruebas, la medida es la misma: la dispersión media por año en 20
 
 Con tan pocos fallos después de 2006 (11 de ellos en 2007), **esta prueba no permite concluir**: los tres métodos discrepan entre sí. Destaca, eso sí, que **sin las inaplicabilidades el salto de idealstan desaparece**, lo que es coherente con la prueba 2.
 
-**Qué significa.** Ninguna de las dos sospechas se confirma del todo. Martin y Quinn no esconde un salto: con más libertad, el salto tampoco aparece. Y el salto de idealstan no es robusto a sus propios supuestos: su tamaño va de ×1,3 a ×4,0 y desaparece sin las inaplicabilidades. Los dos métodos coinciden en una cosa:
+**Prueba 4. ¿Importa cuántos años se usan? Ventanas alrededor de 2005.** Un IRT dinámico estima todos los años juntos. Si la ventana es muy amplia, años lejanos a la reforma (por ejemplo, la ola de inaplicabilidades de 2015–2020) podrían influir en cómo se fija la escala justo en 2005, y con ello atenuar o inflar el salto. La prueba, propuesta por Aníbal Olivera en el curso, consiste en estimar la ideología **solo con los votos de la ventana 2005 − k a 2005 + k**, para k = 2, 3, …, y en cada ventana comparar la dispersión de los años desde 2006 con la de los años hasta 2005.
+
+*Por qué estas ventanas y no otras.* Las ventanas no se eligen una a una, sino que se recorren todas, desde la más corta (2003–2007) hasta la base completa. Así el resultado no depende de haber elegido una ventana favorable. Entre ellas, la ventana más fácil de justificar en teoría es **2000–2009 (k = 4 o 5)**:
+
+- **El mismo gobierno a ambos lados de la reforma.** Cubre los gobiernos de Lagos (2000–2006) y de Bachelet (2006–2010), ambos de la Concertación. Si cambiara la coalición que nombra justo en 2005, un cambio en el Tribunal podría deberse a la coalición y no a la reforma.
+- **Termina antes de otros cambios grandes:** el primer gobierno de Piñera (2010) y sus nombramientos, la ola de inaplicabilidades en serie (2015–2020) y el proceso constituyente (2019–2023).
+- **Deja fuera los primeros años de la transición**, cuando el Tribunal seguía integrado por ministros nombrados durante el régimen militar.
+
+*Detalles de la estimación.* Las anclas de este documento (Aróstica y García Pino) recién votan desde 2010–2011, fuera de las ventanas cortas. Aquí se usan dos ministros que están en todas las ventanas: **Valenzuela Somarriva** (nombrado por la derecha; vota hasta 2006) y **Colombo Campbell** (nombrado por la izquierda; vota de 1998 a 2010). Como antes de 2006 hay muy pocos fallos con disidencia, se pide un mínimo de 3 votos por ministro (10 en el resto del documento). MCMCpack se corrió con una cadena por ventana, e idealstan solo hasta 2005 ± 8 en la base nueva, porque las ventanas más amplias incluyen miles de inaplicabilidades y tardan horas.
+
+Un dato ayuda a entender todo lo anterior: **casi ningún ministro vota antes y después de la reforma.** En la base nueva, solo Colombo vota bastante en ambos lados (de 2 a 4 fallos con disidencia por año antes de 2006 y decenas después); Cea vota algunos, y Valenzuela y Marín, uno cada uno después de 2005. Toda la conexión de la escala entre épocas descansa en esos pocos ministros. Por eso cada método puede conectarla de manera distinta.
+
+| Dispersión después / antes de 2006 | Fallos con disidencia antes / después | emIRT | MCMCpack | idealstan |
+|---|---|---|---|---|
+| **Base del paper** | | | | |
+| 2003–2007 (k = 2) | 9 / 51 | ×0,59 | ×1,18 | ×2,32 |
+| 2002–2008 (k = 3) | 10 / 67 | ×0,47 | ×1,02 | ×1,74 |
+| **2001–2009 (k = 4)** | 14 / 69 | **×0,58** | **×1,06** | **×2,02** |
+| **2000–2010 (k = 5)** | 16 / 69 | **×0,53** | **×0,99** | **×1,78** |
+| 1997–2013 (k = 8) | 22 / 179 | ×0,57 | ×0,94 | ×2,19 |
+| 1994–2016 (k = 11) | 41 / 249 | ×0,83 | ×0,94 | ×2,39 |
+| **Base nueva** | | | | |
+| 2003–2007 (k = 2) | 8 / 46 | ×0,56 | ×1,24 | ×2,74 |
+| 2002–2008 (k = 3) | 9 / 72 | ×0,47 | ×1,32 | ×2,88 |
+| **2001–2009 (k = 4)** | 13 / 100 | **×0,51** | **×1,37** | **×2,99** |
+| **2000–2010 (k = 5)** | 18 / 125 | **×0,58** | **×1,38** | **×2,91** |
+| 1997–2013 (k = 8) | 28 / 224 | ×0,66 | ×1,02 | ×2,18 |
+| 1994–2016 (k = 11) | 47 / 318 | ×0,93 | — | — |
+| 1990–2026 (completa) | 58 / 3.125 | ×1,06 | — | — |
+
+![Figura 13](figuras/fig13_ventanas_razon.png)
+
+**Figura 13.** Dispersión de los años desde 2006 dividida por la de los años hasta 2005, según el ancho de la ventana (escala logarítmica). Sobre la línea punteada, la dispersión sube con la reforma; bajo ella, baja. La franja gris es la ventana preferida, 2000–2009.
+
+![Figura 14](figuras/fig14_ventanas_dispersion_anual.png)
+
+**Figura 14.** Dispersión de cada año en cuatro ventanas de la base del paper, dividida por la dispersión media de los años anteriores a 2006 en la misma ventana (1 = igual que antes de la reforma). Es la figura de dispersión anual (Figura 7) repetida con distintas ventanas.
+
+- **El ancho de la ventana no cambia la conclusión.** En todas las ventanas, idealstan encuentra un salto (×1,7 a ×3,0), Martin y Quinn con MCMCpack no encuentra uno claro (×0,9 a ×1,4) y emIRT encuentra que la dispersión baja o no cambia (×0,5 a ×1,1). En la ventana preferida (2000–2009) se repite el mismo orden.
+- **La Figura 14 muestra de dónde viene la diferencia.** Con idealstan, la dispersión salta justo en 2006 en todas las ventanas, incluso en la de 2003–2007. Con MCMCpack queda cerca de 1, y con emIRT baja.
+- **Con emIRT, la razón sube al ampliar la ventana** (de ×0,5 en las ventanas cortas a cerca de ×1,0 en las más amplias de la base nueva). Es lo contrario de la sospecha: la ventana amplia no esconde un salto, y la corta tampoco lo muestra.
+- **Cuidado con las ventanas cortas.** Antes de 2006 tienen entre 8 y 18 fallos con disidencia. Además, la escala que estiman se relaciona poco con el lado político de quien nombró a cada ministro: la correlación va de −0,5 a +0,7 según la ventana y el método. Las cadenas de MCMCpack no convergieron del todo en varias ventanas (Geweke de 2 % a 39 %, con una sola cadena), y una ventana de idealstan (base del paper, k = 8) tuvo un 5 % de transiciones divergentes. Los valores sobre ×1,3 de MCMCpack en la base nueva vienen justamente de esas ventanas con poca convergencia.
+
+**Qué significa.** Ninguna de las dos sospechas se confirma del todo. Martin y Quinn no esconde un salto: con más libertad, el salto tampoco aparece. Y el salto de idealstan no es robusto a sus propios supuestos: su tamaño va de ×1,3 a ×4,0 y desaparece sin las inaplicabilidades. Tampoco es cuestión de cuántos años se usan: la diferencia entre métodos aparece igual en todas las ventanas, incluida la que mejor se justifica en teoría (2000–2009). Los dos métodos coinciden en una cosa:
 
 - **si se supone que los ministros casi no cambian**, el cambio de 2005 se atribuye a que los nuevos ministros llegan más lejos, y la dispersión salta;
 - **si se les deja cambiar**, los ministros que cruzan la reforma absorben ese cambio, y la dispersión no salta.
 
-Los datos de antes de 2006 no permiten decidir cuál supuesto es el correcto. Por eso **la dispersión estimada no es una buena prueba de la pregunta del paper**. La sección siguiente usa una medida que no necesita ese supuesto.
+Los datos de antes de 2006 no permiten decidir cuál supuesto es el correcto. Por eso **la dispersión estimada no es una buena prueba de la pregunta del paper**.
+
+Para el paper, esto significa que el salto de su Figura 3 no es un error de cálculo: es real **dado el supuesto** de idealstan. Pero no es el único resultado razonable con esos datos, y otro supuesto igual de defendible da lo contrario. Si el paper quiere mantener la dispersión como evidencia, tiene que mostrar que el resultado resiste otros estimadores, o explicar por qué el supuesto de idealstan es el correcto. La sección siguiente propone una medida que no necesita ese supuesto.
 
 ### 7.8 Una medida sin escala: quién discrepa con quién
 
@@ -527,7 +674,7 @@ Cualquier modelo de puntos ideales tiene que conectar su escala entre épocas, y
 - Cada par se clasifica según el **lado político de quien nombró** a cada uno: **mismo lado** (los dos nombrados por la derecha, o los dos por la izquierda) o **lado cruzado**. Es la misma clasificación que valida la escala en la sección 7.6: presidentes por coalición y Congreso por el partido que impulsó al ministro. Los nombrados por la Corte Suprema y el Cosena no tienen lado.
 - Si la reforma trajo las líneas políticas al Tribunal, la **brecha** entre el desacuerdo de los pares cruzados y el de los pares del mismo lado debería crecer después de 2005.
 
-Se estima *desacuerdo = cruzado + después + cruzado × después*, con errores estándar agrupados por fallo. Script: `modelo/robustez_metodos/prueba4_sin_modelo.R`.
+Se estima *desacuerdo = cruzado + después + cruzado × después*, con errores estándar agrupados por fallo. Script: `modelo/robustez_metodos/prueba5_sin_modelo.R`.
 
 **Cuánto se discrepa.** El desacuerdo crece mucho después de 2005, también en las causas que existen en ambas épocas (series agrupadas):
 
@@ -539,9 +686,9 @@ Se estima *desacuerdo = cruzado + después + cruzado × después*, con errores e
 
 **Quién discrepa con quién.**
 
-![Figura 13](figuras/fig13_desacuerdo_pares.png)
+![Figura 15](figuras/fig15_desacuerdo_pares.png)
 
-**Figura 13.** Porcentaje de votos en que dos ministros votan distinto, en los fallos con disidencia, según si quienes los nombraron son del mismo lado político o de lados distintos.
+**Figura 15.** Porcentaje de votos en que dos ministros votan distinto, en los fallos con disidencia, según si quienes los nombraron son del mismo lado político o de lados distintos.
 
 | Brecha: desacuerdo de pares cruzados menos pares del mismo lado (puntos) | Antes de 2006 | Cambio desde 2006 | p del cambio |
 |---|---|---|---|
@@ -564,7 +711,15 @@ Se estima *desacuerdo = cruzado + después + cruzado × después*, con errores e
 - el lado es el de quien nombró al ministro, no su ideología;
 - mide **alineamiento** (votar en bloque), no **distancia** en una escala.
 
-**Qué significa.** Es la evidencia más directa a favor de la tesis central del paper: **desde 2005 el Tribunal vota por líneas políticas, y antes no**. Además, no depende de ningún estimador. También explica un resultado de la sección 7.6: antes de 2006 ningún método ordenaba a los ministros según el lado de quien los nombró, porque el desacuerdo de esa época no seguía esa línea. Pero no es "polarización" en el sentido de la Figura 3 del paper, más distancia en una escala: es que el desacuerdo, que además aumentó mucho, pasó a ordenarse según quién nombró a cada ministro.
+**Qué significa.** Un ejemplo ayuda a leer la Figura 15. Antes de 2006, si se tomaban dos ministros al azar en un fallo con disidencia, discrepaban en algo más de la mitad de sus votos, y daba lo mismo si quienes los nombraron eran del mismo lado político o no. Desde 2006, dos ministros nombrados por el mismo lado discrepan en uno de cada tres votos, y dos nombrados por lados distintos, en más de la mitad. Es decir, **el Tribunal empezó a votar en bloques que siguen la línea política de quien nombra.**
+
+Para el paper, esto significa tres cosas:
+
+- **Es la evidencia más directa a favor de su tesis central:** la reforma coincide con la entrada de las líneas políticas al Tribunal. Y no depende de ningún estimador, así que no tiene el problema de las secciones 7.5 a 7.7.
+- **Explica por qué los métodos fallan antes de 2006.** Ningún método lograba ordenar a los ministros de esa época según el lado de quien los nombró (sección 7.6), porque su desacuerdo no seguía esa línea: no había un eje izquierda-derecha que encontrar.
+- **Cambia qué se entiende por polarización.** Lo que muestran los datos no es que los ministros se separaron más en una escala (la Figura 3 del paper), sino que el desacuerdo, que además aumentó mucho, pasó a ordenarse según el lado político. Es más preciso llamarlo **alineamiento** o **votación en bloques**. Tampoco son solo los nombrados por políticos los que cambian: el Tribunal entero se ordenó por lado.
+
+No prueba que la reforma lo haya **causado**: en 2006 también cambiaron el tipo de causas y la composición del Tribunal. Pero el patrón aparece también en las causas que existen en ambas épocas, lo que descarta que sea solo efecto de las inaplicabilidades.
 
 ### 7.9 P1. La reforma y la distancia al mediano (la prueba del paper)
 
@@ -586,7 +741,12 @@ Detalle de emIRT por grupo (distancia media):
 
 ![Figura 8](figuras/fig8_reforma_grupos.png)
 
-**Qué significa.** Con idealstan el signo va en la dirección del paper en las dos bases, pero nunca es significativo. Con Martin y Quinn el signo es negativo, salvo con emIRT en la base del paper. Con 4 a 19 ministros por grupo, esta prueba **no puede distinguir** si la reforma tuvo efecto.
+**Qué significa.** Esta es la prueba que el paper describe en su ecuación 4: si, después de la reforma, los nombrados por políticos llegan más lejos del centro que los nombrados por la Corte Suprema, comparado con lo que pasaba antes. El resultado:
+
+- con idealstan el signo va en la dirección del paper, en las dos bases, pero nunca es significativo;
+- con Martin y Quinn el signo es negativo (los nombrados por políticos se acercan al centro), salvo con emIRT en la base del paper, y tampoco es significativo.
+
+Hay que leerlo con cuidado. La prueba usa una observación por ministro, y hay entre 4 y 19 ministros por grupo, así que tiene muy poco poder: aun si la reforma hubiera tenido un efecto moderado, sería difícil detectarlo. Además, la Proposición 3 muestra que la prueba puede dar cero aunque el Tribunal sí se haya polarizado. Por eso, el resultado **no prueba que la reforma no tuvo efecto**: dice que esta prueba no alcanza para afirmarlo. Para el paper, significa que su afirmación de que el efecto aparece "solo después de la reforma" no tiene respaldo estadístico.
 
 ### 7.10 P2. La reforma y la disidencia
 
@@ -597,7 +757,9 @@ Esta prueba no usa la ideología estimada, así que no depende del método. La s
 | Base nueva | 5,2 % | 20,8 % | 3,3 % | 20,7 % | −2,9 puntos (p = 0,39) |
 | Base del paper | 4,3 % | 10,3 % | 3,6 % | 7,3 % | +2,0 puntos (p = 0,24) |
 
-Todos disienten más después de 2005. Que los nombrados por políticos aumenten *más* depende de la base.
+**Qué significa.** Después de 2005, todos los ministros disienten mucho más: los nombrados por políticos y los nombrados por la Corte Suprema por igual. La pregunta de esta prueba es si los nombrados por políticos aumentaron **más** que el resto. La respuesta depende de la base: en la del paper aumentan un poco más (+2,0 puntos) y en la nueva un poco menos (−2,9 puntos), y en ninguna la diferencia es significativa.
+
+Para el paper, significa que el aumento de la disidencia no es algo que traigan los nombrados por políticos: es de todo el Tribunal. Calza con la sección 7.8, donde el Tribunal entero se ordena por lado político, no por tipo de nominador. Parte del aumento puede deberse también al cambio en el tipo de causas: las inaplicabilidades, que llegan desde 2006, dividen más al Tribunal.
 
 ### 7.11 P3. ¿Quién nombra o la carrera? Pardow y Verdugo
 
@@ -616,12 +778,13 @@ $$\text{resultado} = b_1\,\text{académico} + b_2\,\text{político} + \text{año
 | Distancia al mediano (emIRT) | paper | +0,14 (p = 0,78) | +0,23 (p = 0,57) |
 | | nueva | +0,42 (p = 0,34) | +0,02 (p = 0,96) |
 
-**Qué significa:**
+**Qué significa.** La pregunta es cuál de las dos explicaciones de la reforma pesa más: quién nombra al ministro (el paper) o qué carrera tiene (Pardow y Verdugo). Como las dos cambiaron al mismo tiempo, se ponen juntas en la misma regresión, ministro por ministro:
 
-- En la base del paper, lo que predice disidencia y activismo es quién nombró al ministro.
-- En la nueva, los académicos disienten más, pero **son menos activistas, no más**.
-- La afirmación específica de Pardow y Verdugo (los académicos hicieron al Tribunal más activo) **no se sostiene en ninguna de las dos bases**.
-- Que pese más quién nombra o la carrera depende de la base.
+- **En la base del paper**, lo que predice disidencia y activismo es quién nombró al ministro: los nombrados por políticos disienten más y votan más por acoger. La carrera no importa.
+- **En la base nueva**, los académicos disienten más, pero votan **menos** por acoger, no más; quién nombró no importa.
+- **La afirmación específica de Pardow y Verdugo** (que los académicos hicieron al Tribunal más activo frente a la ley) **no se sostiene en ninguna de las dos bases**: en ninguna los académicos votan más por acoger.
+
+Para el paper, significa que la explicación alternativa más conocida no lo desplaza. Pero tampoco hay un resultado firme a su favor: que pese más quién nombra o la carrera depende de la base.
 
 ### 7.12 P4. El horizonte del mandato (la reputación)
 
@@ -636,7 +799,7 @@ Se usa la ideología **año a año**, con efectos fijos de ministro y de año. E
 | Base del paper, antes / cambio después (emIRT) | +0,006 / −0,014 (p = 0,24) | −0,040 / +0,002 (p = 0,98) |
 | Base del paper, después de 2005 (MCMCpack, Rubin) | — | −0,076 (p = 0,31) |
 
-**Robustez (base nueva, distancia, desde 2006, emIRT):**
+**Robustez (base nueva, distancia, desde 2006, emIRT).** Cada fila usa otra varianza del paseo aleatorio ($\omega^2$, cuánto puede cambiar un ministro de un año a otro); las columnas usan todos los años desde 2006, excluyen los años de las series (2015–2020) o pesan cada ministro-año por su número de votos:
 
 | $\omega^2$ | Todo 2006+ | Sin 2015–2020 | Ponderado por votos |
 |---|---|---|---|
@@ -650,14 +813,18 @@ La tabla de robustez (`robustez_horizonte.R`) usa todos los ministro-año que es
 
 **Sin agrupar las series.** Con los datos actuales, el efecto tampoco aparece sin agrupar: −0,054 (p = 0,44) en la tabla principal y −0,028 (p = 0,67) en la de robustez.
 
-**Qué significa.** **No hay evidencia de efecto de horizonte.** El signo suele ser negativo (con MCMCpack en la base nueva, positivo), pero el efecto es chico y no significativo en ninguna versión. Una versión anterior de este documento sí lo encontraba (−0,13, p = 0,013), con la lectura antigua de disidencias y sin agrupar series. Era frágil: dependía de unos pocos votos.
+**Qué significa.** **No hay evidencia de efecto de horizonte.** Si el mecanismo reputacional del paper fuera el que opera, los nombrados por políticos deberían alejarse del centro (o disentir más) a medida que se acerca el fin de su mandato, comparados con los nombrados por la Corte Suprema (Proposición 6). El signo suele ir en esa dirección (con MCMCpack en la base nueva, no), pero el efecto es chico y no significativo en ninguna versión: con emIRT o MCMCpack, en las dos bases, con distintas varianzas, sin los años de series y agrupando o no las series. La prueba placebo confirma que un efecto de ese tamaño aparece por azar el 40 % de las veces.
+
+Una versión anterior de este documento sí lo encontraba (−0,13, p = 0,013), con la lectura antigua de disidencias y sin agrupar series. Era frágil: dependía de unos pocos votos.
+
+Para el paper, significa que su explicación, que los ministros cuidan su reputación ante el sector que los nombró, **no tiene apoyo directo en los datos**. No queda descartada: puede que la reputación pese durante todo el mandato y no solo al final, y esta prueba no lo detectaría. Pero el paper la presenta como el mecanismo, y por ahora es una hipótesis.
 
 ---
 
 ## 8. Balance
 
 1. **La réplica del paper funciona, así que las diferencias no vienen de nuestros datos ni de nuestro código.** Con su base, su método (idealstan con la covariable) y sus criterios se reproducen la validación (0,57 contra 0,56), el salto de la dispersión después de 2005 y sus Tablas 2 y 3, con los mismos signos y la misma significancia.
-2. **El salto de la dispersión depende del estimador y de sus supuestos.** Con los mismos datos, los dos estimadores de Martin y Quinn no encuentran aumento de la dispersión en 2005, en ninguna de las dos bases, y la Tabla 2 cambia de signo. Los métodos coinciden dentro de cada año; difieren en cómo conectan las épocas. Las pruebas de sensibilidad muestran por qué: en los dos métodos, el salto crece cuanto menos se deja cambiar a los ministros. Con más libertad, Martin y Quinn tampoco encuentra el salto. Con otros supuestos, el salto de idealstan va de ×1,3 a ×4,0, y desaparece si se quitan las inaplicabilidades. Los datos de antes de 2006 son demasiado escasos para decidir qué supuesto es el correcto.
+2. **El salto de la dispersión depende del estimador y de sus supuestos.** Con los mismos datos, los dos estimadores de Martin y Quinn no encuentran aumento de la dispersión en 2005, en ninguna de las dos bases, y la Tabla 2 cambia de signo. Los métodos coinciden dentro de cada año; difieren en cómo conectan las épocas. Las pruebas de sensibilidad muestran por qué: en los dos métodos, el salto crece cuanto menos se deja cambiar a los ministros. Con más libertad, Martin y Quinn tampoco encuentra el salto. Con otros supuestos, el salto de idealstan va de ×1,3 a ×4,0, y desaparece si se quitan las inaplicabilidades. El número de años usados no cambia nada: la diferencia entre métodos se repite en todas las ventanas alrededor de 2005. Además, casi ningún ministro vota antes y después de la reforma, así que la conexión entre épocas descansa en muy pocas personas. Los datos de antes de 2006 son demasiado escasos para decidir qué supuesto es el correcto.
 3. **Sin modelo de ideología, el Tribunal sí cambió en 2005.** Desde la reforma, los ministros votan en bloques según el lado político de quien los nombró: los pares del mismo lado discrepan mucho menos que los de lados distintos. Antes de 2006 esa diferencia no existía. Pasa en las dos bases y también en las causas que existen antes y después de la reforma. Es la mejor evidencia a favor de la tesis central del paper, aunque mide alineamiento y no distancia.
 4. **Lo que se sostiene en parte:** los nombrados por el Ejecutivo quedan más lejos del mediano que el resto (Tabla 3 del paper). En la base del paper se cumple con cualquier método, con significancia débil con Martin y Quinn; en la base nueva, solo con Martin y Quinn y sin significancia (p = 0,12). Con idealstan en la base nueva, los más lejanos son los nombrados por el Legislativo, aunque tampoco es significativo.
 5. **Que la distancia de los nombrados por políticos crezca después de la reforma (la interacción de la ecuación 4) no es significativo** con ningún método ni base al considerar que las posiciones son estimadas (reglas de Rubin). Con idealstan el signo coincide con el paper; con Martin y Quinn es casi siempre negativo. Tampoco el desacuerdo entre pares muestra que los nombrados por políticos sean los que más cambian: el Tribunal se ordenó por lado político, no por tipo de nominador.
@@ -671,6 +838,35 @@ La tabla de robustez (`robustez_horizonte.R`) usa todos los ministro-año que es
    - el buscador fechaba mal 3 fallos (sección 7.1), lo que ponía a ministros en años en que no estaban en el Tribunal.
 
    Ninguna de estas cosas era un patrón de los datos: venían del método o de errores de lectura y fecha, ya corregidos.
+
+### Qué cambiaría en el paper
+
+Las propuestas van de la más importante a la menos importante. Cada una dice qué cambiar, por qué y cómo.
+
+1. **Cambiar la evidencia principal por el desacuerdo entre pares.**
+   - *Qué:* mostrar que, desde 2006, los ministros nombrados por el mismo lado político votan juntos y los de lados distintos no, mientras que antes de 2006 el lado no importaba (sección 7.8, Figura 15).
+   - *Por qué:* es la única evidencia del documento que no depende de cómo se estima la ideología, y apoya la tesis central del paper en las dos bases.
+   - *Cómo:* la regresión de pares de la sección 6, con errores estándar agrupados por fallo; idealmente, también por ministro y controlando por quiénes integran el Tribunal en cada fallo.
+2. **Hablar de alineamiento, no de dispersión.**
+   - *Qué:* describir el cambio como el paso a un Tribunal que vota en bloques según el lado político, no como ministros más separados en una escala.
+   - *Por qué:* es lo que muestran los datos sin supuestos. La separación en una escala depende del estimador (secciones 7.5 a 7.7), y antes de 2006 no hay una escala izquierda-derecha que comparar.
+3. **Si se mantiene la dispersión, mostrar que resiste otros estimadores, o explicar por qué no.**
+   - *Qué:* presentar la Figura 3 con idealstan y con Martin y Quinn, y con varias ventanas de años (Figuras 13 y 14).
+   - *Por qué:* con los mismos datos, los dos métodos dan resultados opuestos. Un lector que use el estimador estándar para cortes no va a reproducir el resultado.
+   - *Cómo:* explicar que muy pocos ministros votan antes y después de la reforma, que de ellos depende conectar las épocas, y qué supuesto hace cada método para conectarlas.
+4. **Controlar por el cambio en el tipo de causas.**
+   - *Qué:* separar las inaplicabilidades del resto, o repetir los resultados solo con las causas que existen antes y después de 2005.
+   - *Por qué:* la reforma no solo cambió quién nombra: también trajo las inaplicabilidades, que desde 2006 son casi todos los fallos. Más disidencia o más dispersión pueden venir de causas más divisivas y no de ministros distintos.
+5. **Corregir la inferencia.**
+   - *Errores estándar:* considerar que las posiciones son estimaciones (reglas de Rubin) y que el mismo ministro aparece en muchos años. Con eso, la Tabla 2 pasa de p < 0,001 a p = 0,04 en la réplica, y deja de ser significativa con los mismos datos que Martin y Quinn.
+   - *Interacción:* para afirmar que el efecto del Ejecutivo aparece "solo después de la reforma", estimar la interacción Ejecutivo × reforma. La Tabla 3 no la incluye, y al estimarla no es significativa.
+   - *Covariable:* no incluir "quién lo nombró" dentro del modelo que estima la ideología. Si después se prueba el efecto de quién lo nombró sobre esa ideología, parte del resultado puede venir de haberla puesto adentro (en la réplica, la Tabla 3 es significativa con la covariable y no sin ella).
+6. **Probar el mecanismo reputacional, o presentarlo como hipótesis.**
+   - *Qué:* el paper explica el cambio por la reputación de los ministros ante su sector, pero no lo prueba. La prueba más directa es el horizonte del mandato (P4), y no encuentra efecto.
+   - *Cómo:* presentarlo como una explicación posible, junto con otras: la selección de ministros más partidistas (etapa 1 del modelo), el cambio de causas y el enroque de jueces de carrera por académicos.
+7. **Actualizar los datos y publicar el código.**
+   - *Qué:* usar la base nueva, armada desde fuentes oficiales del TC y que llega hasta 2026, y publicar el código de la estimación.
+   - *Por qué:* permite ver si el patrón se mantiene con dos décadas de Tribunal reformado, y que otros puedan revisar las decisiones de estimación, que son justamente las que deciden el resultado.
 
 ### Siguientes pasos posibles
 
@@ -687,6 +883,7 @@ La tabla de robustez (`robustez_horizonte.R`) usa todos los ministro-año que es
 - **Muchas pruebas:** se hicieron muchas, así que algún resultado significativo puede ser casualidad. Por eso se agregó la prueba placebo.
 - **Antes de 2005 hay pocos fallos con disidencia por año** (2 a 10), tanto en la base nueva como en la del paper. Ese problema ya lo tenía el paper, y es la razón de que los métodos discrepen.
 - **Escala entre épocas:** ningún método puede comprobar que la unidad de medida sea la misma antes y después de 2005 (secciones 7.6 y 7.7).
+- **Ventanas cortas (sección 7.7):** usan otras anclas (Valenzuela y Colombo), un mínimo de 3 votos por ministro y muy pocos fallos antes de 2006; sus escalas se relacionan poco con el lado político, y MCMCpack se corrió con una cadena que no siempre convergió.
 - **Lado político antes de 2006:** solo 8 ministros de esa época tienen lado conocido, así que la medida de pares (sección 7.8) descansa en pocos pares antes de la reforma.
 - **Pruebas de sensibilidad:** las variantes de MCMCpack de la sección 7.7 se corrieron con una cadena, y las de varianza 1 y varianza estimada no convergieron del todo (Geweke 26 % y 29 %). La variante de idealstan con ministros casi quietos tuvo un 4 % de transiciones divergentes en la base nueva. Sirven para ver la dirección del efecto, no como estimaciones finales.
 - **MCMCpack en la base nueva converge solo con las anclas fijas en ±1** (sección 7.3), y converge bien solo desde 2006. Antes de 2006 y desde 2023 la convergencia es parcial (16 % y 12 % de los parámetros con R-hat > 1,1). Fijar las anclas en ±1 en vez de solo su signo es una decisión de identificación más.
@@ -720,7 +917,8 @@ Desde RStudio con `TC.Rproj`, después de correr `codigo/1`, `2` y `3`. Todos lo
 | 10 | `modelo/robustez_metodos/prueba1_varianza_martin_quinn.R` | Martin y Quinn con distintas varianzas del paseo aleatorio (sección 7.7). Usa la salida del paso 1 | ~10 min |
 | 11 | `modelo/robustez_metodos/prueba2_idealstan_amarrado.R <paper\|nueva> <tv100\|tv1\|disc>` y luego `modelo/robustez_metodos/resumir_prueba2.R <paper\|nueva>` | idealstan con otros supuestos (sección 7.7). El resumen compara con la estimación del paso 7 | paper 2 a 6 min; nueva 1,2 a 3,5 h |
 | 12 | `modelo/robustez_metodos/prueba3_causas_comparables.R` | Ideología solo con las causas que existen antes y después de 2005 (sección 7.7) | ~3 min |
-| 13 | `modelo/robustez_metodos/prueba4_sin_modelo.R` | Cuánto se discrepa y quién discrepa con quién; figura 13 (sección 7.8) | ~3 min |
+| 13 | `modelo/robustez_metodos/prueba4_ventanas.R <paper\|nueva> <emirt\|mcmcpack\|idealstan> <k1,k2,...>` y luego `modelo/robustez_metodos/resumir_prueba4.R` | Ventanas de años alrededor de 2005; figuras 13 y 14 (sección 7.7). Se pueden correr varias a la vez | emIRT segundos; MCMCpack e idealstan 1 a 4 min por ventana |
+| 14 | `modelo/robustez_metodos/prueba5_sin_modelo.R` | Cuánto se discrepa y quién discrepa con quién; figura 15 (sección 7.8) | ~3 min |
 | — | `modelo/simular_modelo.R` | Simulación del Anexo A (opcional) | ~2 min |
 
 **Paquetes:**
