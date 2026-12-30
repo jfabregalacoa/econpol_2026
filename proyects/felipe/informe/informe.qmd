@@ -678,8 +678,8 @@ En este trabajo usé Claude, un modelo de inteligencia artificial de Anthropic (
 
 - **Datos y análisis.** Escribió y ejecutó el código en R con que se procesaron los datos, se hicieron las estimaciones y se prepararon las tablas y figuras.
 - **Modelo.** Ayudó a formular la extensión del modelo de @dalborossi2011 e hizo las derivaciones y demostraciones. También escribió el script que las comprueba numéricamente.
-- **Literatura.** Ayudó a buscar estudios previos y a resumirlos.
-- **Redacción.** Redactó, a partir de mis indicaciones, los borradores del resto del informe, es decir, todo salvo los textos que indico más abajo. También revisó el estilo de todo el informe y redactó esta declaración.
+- **Literatura.** Ayudó a buscar estudios previos y redactó la primera versión de su resumen. La comparación de mis resultados con esos estudios, en la discusión, es mía.
+- **Redacción.** Redactó borradores de las secciones técnicas y de la introducción a partir de mis indicaciones, que después revisé y corregí. También sugirió cambios de estilo en todo el informe.
 
-El tema y la pregunta de investigación surgen de mi interés por los espacios públicos. Yo escribí la interpretación del modelo, la discusión y la conclusión, con ajustes menores sugeridos por la herramienta en la discusión. También decidí qué hipótesis conservar y pedí correcciones a las versiones anteriores. La responsabilidad por el contenido del trabajo, incluidos sus posibles errores, es mía.
+El tema y las preguntas de investigación surgen de mi interés por los espacios públicos. Escribí la interpretación del modelo, la discusión y la conclusión, con ajustes menores sugeridos por la herramienta en la discusión. También son mías las ideas centrales de la sección sobre obras nuevas y mejoramientos, y la decisión de darle un lugar principal a la relación entre inaugurar y mantener. Decidí qué hipótesis conservar. La responsabilidad por el contenido del trabajo, incluidos sus posibles errores, es mía.
 
