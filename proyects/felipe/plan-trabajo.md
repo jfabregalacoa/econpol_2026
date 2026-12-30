@@ -1,6 +1,16 @@
 # Felipe: plan de trabajo
 
-Actualizado el 6 de noviembre de 2026.
+Actualizado el 30 de diciembre de 2026.
+
+> **Entrega: 31 de diciembre de 2026, 23:59** (correo del profesor del 26 de noviembre).
+>
+> **Hecho el 30 de diciembre:** modelo con visibilidad y equilibrio (§3.1.1), pruebas de seguridad electoral, visibilidad, calendario y placebo (§3.3.1, 2 y 4), robustez (§3.3.5), sección de Resultados técnica (§3.4.2), limitaciones, README e instrucciones para reproducir. La Ley 21.238 sí se aplicó en 2021 contando períodos anteriores (§3.4.5, Tricel 267-2021).
+>
+> **También hecho:** portada, tres niveles de pregunta, sección de hipótesis con sus condiciones, complementariedad en el cuerpo del modelo (H4, exploratoria; la seguridad electoral pasó al Apéndice B), patrón descriptivo de la obra nueva y los textos de interpretación, discusión y conclusión de Felipe.
+>
+> **Falta para entregar [Felipe]:** lectura final, subir a GitHub y confirmar el medio de entrega.
+>
+> **Fuera de esta entrega:** muestra manual de 200 obras, datos de 2008, Mercado Público, SUBDERE, pactos y presentación. Las secciones 1 a 4 de abajo describen el estado al 6 de noviembre.
 
 **El proyecto.** ¿Por qué los municipios inauguran plazas y descuidan su mantención, y se acentúa ese sesgo cuando el alcalde no puede seguir en el cargo? La base es el horizonte de apropiación del capítulo 2 (Dal Bó y Rossi, 2011), aplicado a la variación que creó el límite a la reelección de la Ley 21.238 (2020): 69 alcaldes no pudieron repostular en 2024. El entregable es el informe en `informe/`, que parte de las notas de Aníbal (`notes-felipe.md`).
 
@@ -80,7 +90,7 @@ Responsable sugerido entre corchetes. **Prioridad:** (A) alta, (M) media, (B) ba
 
 1. (A) **Revisión de Aníbal**: el modelo (proposiciones 1 a 4) es una propuesta propia y conviene validarlo antes de seguir; también los resultados y la lectura provisional. [Felipe]
 2. (A) **Elección de 2008 por Ley de Transparencia** al Servel (los sitios históricos están caídos). Texto sugerido en la conversación del 6 de noviembre. [Felipe]
-3. (M) **Avisar a Camila y Abraham** que los datos del Servel procesados están en `datos/servel_alcaldes_*.csv` de esta rama. [Felipe]
+3. (M) **Avisar a Camila** que los datos del Servel procesados están en `datos/servel_alcaldes_*.csv` de esta rama. Abraham ya está avisado. [Felipe]
 4. (M) **Pull request** de `felipe/plazas-mantencion` a `main` cuando el informe esté listo para revisión del profesor. [Felipe]
 
 ## 4. Decisiones abiertas

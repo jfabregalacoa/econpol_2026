@@ -1,289 +1,685 @@
 ---
-title: "Inaugurar o mantener"
-subtitle: "Horizonte político, reelección y espacios públicos municipales en Chile"
-author: "Felipe Arenas"
-date: 2026-11-06
+title: "¿Inaugurar o mantener?"
+subtitle: "Incentivos electorales, reelección y espacios públicos municipales en Chile"
+author: "Felipe Arenas Bahamondes"
+date: 2026-12-30
 date-format: long
 abstract: |
-  Los municipios chilenos tienden a inaugurar plazas y a descuidar su mantención. Este informe
-  propone una explicación basada en el horizonte de apropiación del alcalde: la obra nueva se
-  inaugura antes de la elección y suele pagarla otro nivel de gobierno, mientras que la mantención
-  rinde después, casi no se ve y sale del presupuesto municipal. El modelo distingue a los alcaldes
-  que pueden repostular de los que no, una diferencia que creó el límite a la reelección de la
-  Ley 21.238 (2020). Predice sin ambigüedad que el alcalde en su último mandato mantiene menos,
-  mientras que el efecto sobre las obras nuevas depende de dos fuerzas opuestas, como en
-  Dal Bó y Rossi (2011). Se describe la base de datos comuna-año con que se contrastarán las
-  hipótesis.
+  ¿Cómo influyen los incentivos electorales en las decisiones municipales de invertir en espacios
+  públicos y de mantenerlos? La primera parte adapta el modelo de Dal Bó y Rossi (2011) a un alcalde que
+  elige qué inaugurar y si mantiene lo que ya existe. El modelo identifica dos fuerzas que la
+  imposibilidad de repostular elimina a la vez, el motivo electoral y la cuenta al sucesor, y muestra
+  bajo qué condiciones inaugurar y mantener se refuerzan en vez de competir. La segunda parte contrasta
+  las predicciones con un panel de 345 comunas y el límite a la reelección de la Ley 21.238, que dejó a
+  69 alcaldes sin poder repostular en 2024. No se detectan cambios estadísticamente significativos en el
+  gasto contratado de mantención ni en la cantidad o composición de las obras postuladas. En
+  mantención, el intervalo de confianza descarta reducciones de más de 7%, aproximadamente. En las obras
+  no permite descartar efectos moderados en ninguna de las dos direcciones.
 ---
 
 ```{r}
 #| label: setup
 library(dplyr)
 library(readr)
-servel <- read_csv("../datos/servel_alcaldes_comuna.csv", show_col_types = FALSE)
+library(knitr)
+leer <- function(f) read_csv(file.path("../datos", f), show_col_types = FALSE)
+servel <- leer("servel_alcaldes_comuna.csv")
+h1 <- leer("h1_resultados.csv"); h3 <- leer("h3_resultados.csv")
+ext <- leer("extensiones_resultados.csv"); rob <- leer("h1_robustez.csv"); ev <- leer("eventos_obras.csv")
+num <- function(x, d = 2) sub("-", "\u2212", formatC(x, format = "f", digits = d, decimal.mark = ","))
+ic <- function(b, s) paste0("[", num(b - 1.96 * s), "; ", num(b + 1.96 * s), "]")
+pct <- function(b) paste0(ifelse(b > 0, "+", ""), num(100 * (exp(b) - 1), 0), "%")
+T_ <- function(m, mod) filter(h3, muestra == m, modelo %in% mod)
+todas <- "Todas las obras municipales"; ep <- "Espacio público"
 ```
 
-# Pregunta y motivación
+# El problema {#sec-problema}
 
-¿Por qué el gasto municipal se inclina por inaugurar obras nuevas, como plazas, sedes o luminarias, y descuida su mantención? ¿Se acentúa ese sesgo cuando el horizonte del alcalde es corto?
+Cuando un municipio construye una plaza, hay una ceremonia y el alcalde aparece en la foto. Cuando la riega y la poda durante diez años, casi nadie lo comenta. Las dos tareas importan a los vecinos, pero se deciden en momentos distintos, se pagan con recursos distintos y no se notan de la misma manera.
 
-La intuición es simple. Una plaza nueva se inaugura, se ve y se le atribuye al alcalde antes de la elección. Mantener lo que ya existe rinde después y casi no se ve: una plaza bien cuidada no tiene ceremonia. Si el alcalde no está seguro de seguir en el cargo, le conviene lo que rinde ahora.
+Este proyecto nace de mi interés por el diseño y la gestión de los espacios públicos, y de una inquietud bastante amplia:
 
-La pregunta aplica el problema del capítulo 2 del curso, el horizonte de apropiación [@dalborossi2011], a una decisión concreta. Chile ofrece dos fuentes de variación en ese horizonte: el ciclo electoral municipal y el límite a la reelección de alcaldes que introdujo la Ley 21.238 en 2020 [@ley21238]. Esta última permite comparar alcaldes que pueden repostular con alcaldes que no, como en @ferrazfinan2011.
+> ¿Por qué se construyen plazas nuevas y qué pasa, mientras tanto, con el cuidado de las que ya existen?
 
-# Contexto institucional
+Para responderla habría que conocer el estado de las plazas del país, y los datos usados aquí no lo miden. Por eso el trabajo no da por hecho que la mantención sea insuficiente. Aborda una parte más acotada del problema, que se puede estudiar desde la economía política:
 
-## Quién construye y quién mantiene una plaza
+> **¿Cómo influyen los incentivos electorales en las decisiones municipales de invertir en espacios públicos y de mantenerlos?**
 
-Un mapeo de las vías institucionales para construir, recuperar o mantener plazas públicas, a partir de normas y documentos oficiales, identifica 28 vías [ver `mapeo-institucional/` en esta carpeta]. Tres hallazgos importan para el modelo:
+El caso chileno permite estudiarla porque, desde 2020, la Ley 21.238 limita la reelección de los alcaldes [@ley21238], de modo que en 2024 algunos pudieron volver a postular y otros no.
 
-1. **Obra y mantención se pagan con presupuestos distintos.** La obra nueva suele financiarla el gobierno regional (FNDR, FRIL), SUBDERE (PMU) o el MINVU. La mantención habitual (riego, aseo, poda y reparaciones menores) es gasto corriente municipal. Varios programas lo explicitan: exigen al municipio comprometer la mantención futura con recursos propios.
-2. **El alcalde pide, otro asigna.** El alcalde y la SECPLA formulan y postulan la obra, pero la asignan el gobernador regional y el consejo regional, SUBDERE o el MINVU. Las postulaciones miden la demanda del alcalde; las asignaciones, la decisión de otro nivel de gobierno.
-3. **No toda plaza nueva es decisión municipal.** Los loteos deben ceder áreas verdes, los proyectos inmobiliarios pagan aportes al espacio público y el MINVU ejecuta programas propios. El stock de plazas mezcla todas esas vías.
+La comparación entre ambos grupos se conecta con una pregunta teórica más general:
 
-## Cuatro formas de intervenir una plaza
+> ¿Qué ocurre con el horizonte político de una autoridad cuando sus propias decisiones modifican la probabilidad de seguir en el cargo?
 
-El informe distingue cuatro intervenciones, que difieren en quién decide, cómo se pagan y cuánto se ven:
+Esta última se responde solo en parte, porque el modelo considera a un alcalde que toma dos decisiones en un único período y no estudia lo que ocurre a lo largo de varios mandatos.
 
-| Intervención | Qué es | Cómo se paga | Se inaugura | Dónde se mide |
-|-----------|--------------------|-------------|----|-----------------|
-| Obra nueva | Construir una plaza o área verde que no existía | Inversión externa (BIP) | Sí | BIP: CONSTRUCCION, INSTALACION |
-| Mejoramiento | Transformar una plaza existente y elevar su estándar | Inversión externa (BIP) | Sí | BIP: MEJORAMIENTO, REPOSICION, RECUPERACION y otros |
-| Conservación | Reparación mayor que devuelve la plaza a su estado original, sin ampliarla | Inversión externa (BIP) | A veces | BIP: CONSERVACION, REPARACION |
-| Mantención habitual | Riego, aseo, poda, jardinería y reparaciones menores | Gasto corriente municipal | No | SINIM: gasto en mantención de jardines |
+La Parte I presenta el modelo y las hipótesis que se derivan de él. La Parte II las contrasta con datos de 345 comunas.
 
-En este informe, *mantener* se refiere a la mantención habitual. Obra nueva y mejoramiento son las dos formas de *inaugurar* y se analizan por separado, porque difieren en un punto clave: la obra nueva agrega superficie que habrá que mantener para siempre, mientras que el mejoramiento interviene una plaza que ya se mantenía. La conservación aparece cuando una plaza se deterioró, muchas veces por falta de mantención.
+## Estudios previos {#sec-antecedentes}
 
-## El límite a la reelección
+El dinero que reciben los municipios puede cambiar cuando se acerca una elección. En Chile, @corvalan2018 muestran que en los años de elección municipal el gobierno central aumenta las transferencias a los municipios, y que esos recursos adicionales van a los alcaldes políticamente afines. Es posible, entonces, que los fondos externos con que se financian las obras también sigan un calendario político.
 
-Hasta 2020 los alcaldes podían reelegirse indefinidamente. La Ley 21.238, publicada el 8 de julio de 2020, limitó la reelección consecutiva a dos períodos: un alcalde puede ejercer a lo más tres mandatos seguidos. Durante la tramitación se decidió contar los períodos ya ejercidos, y el Tribunal Calificador de Elecciones resolvió en 2021 casos sobre cómo hacerlo (por ejemplo, períodos asumidos por vacancia).
+Otros trabajos estudian a los alcaldes que no pueden reelegirse. En Brasil, @ferrazfinan2011 encuentran más corrupción donde el alcalde no puede volver a postular. El antecedente más cercano es el de @veigaveiga2019, que analizan la introducción de un límite de mandatos en Portugal con un diseño parecido al de este trabajo. Allí, los municipios con alcaldes impedidos tuvieron menores ingresos y gastos. Los autores lo atribuyen a un menor esfuerzo por iniciar inversiones y conseguir fondos del gobierno central, en comparación con quienes podían reelegirse, sobre todo en los años electorales. Aquí se hace una comparación similar, pero separando la construcción, el mejoramiento y la mantención.
 
-En los datos del Servel, `r sum(servel$anio == 2021 & servel$impedido_proxima, na.rm = TRUE)` alcaldes fueron electos en 2012, 2016 y 2021, y por eso no pudieron repostular en 2024. La cifra coincide con la que informó la prensa. Las elecciones municipales relevantes fueron en octubre de 2012, octubre de 2016, mayo de 2021 (postergada por la pandemia) y octubre de 2024.
+# Contexto institucional {#sec-contexto}
 
-**Pendiente.** Falta confirmar el texto de la disposición transitoria: si en 2021 ya quedaron impedidos quienes tenían tres períodos (2008, 2012 y 2016) o si la ley autorizó por única vez a todos a postular. Los resultados de 2008 permitirían verificarlo, pero los sitios históricos del Servel no están disponibles; se solicitarán por Ley de Transparencia.
+La construcción de una plaza suele financiarla otro nivel de gobierno, como el gobierno regional, la SUBDERE o el MINVU. La mantención habitual, que incluye el riego, el aseo y la poda, sale del presupuesto corriente del municipio. El alcalde postula las obras, pero no es quien las aprueba, y por eso sus postulaciones reflejan mejor lo que quiere hacer que los proyectos finalmente financiados. Esta descripción se basa en un mapeo de 28 vías institucionales para construir, recuperar o mantener plazas, disponible en la carpeta `mapeo-institucional/`.
 
-# Modelo
+\Needspace{14\baselineskip}
 
-## Modelo base: horizonte de apropiación
+El trabajo distingue cuatro formas de intervenir una plaza:
 
-El capítulo 2 distingue dos razones para invertir poco en retornos futuros: valorar poco el futuro ($\delta$ bajo) o tener poca probabilidad de apropiarse de él ($p$ bajo). Una autoridad compara
+| Intervención | Qué es | Quién la paga | ¿Se inaugura? |
+|:-------|:----------------|:----------|:-----|
+| Obra nueva | Construir una plaza que no existía | Inversión externa | Sí |
+| Mejoramiento | Renovar una plaza que ya existe | Inversión externa | Sí |
+| Conservación | Reparación mayor de una plaza deteriorada | Inversión externa | A veces |
+| Mantención | Riego, aseo, poda y arreglos menores | Presupuesto municipal | No |
+
+Las dos primeras se inauguran, pero tienen consecuencias distintas. La obra nueva agrega superficie que alguien deberá mantener en adelante, mientras que el mejoramiento interviene una plaza que ya se mantenía.
+
+La Ley 21.238, publicada el 8 de julio de 2020, permite a lo más dos reelecciones sucesivas, es decir, tres períodos seguidos. El límite se aplicó de inmediato y contando los períodos anteriores a la ley. Un fallo de 2021 sobre la candidatura del alcalde de Pucón ilustra ese criterio. El Tribunal Calificador de Elecciones contó sus períodos iniciados en 2012 y 2016, y lo autorizó a postular a una segunda reelección [@tricel2021]. Con la misma regla, quienes ganaron en 2012, 2016 y 2021 no pudieron postular en 2024. En los datos del Servel son `r sum(servel$anio == 2021 & servel$impedido_proxima, na.rm = TRUE)` alcaldes.
+
+# Parte I. Modelo {.unnumbered}
+
+# El modelo de partida y sus cambios {#sec-extension}
+
+El punto de partida es el modelo de @dalborossi2011, revisado en clases, que estudia cómo influye la duración del mandato en el esfuerzo de los legisladores. Un legislador de mandato corto recibe el retorno futuro de su esfuerzo, $h\,l$, solo si gana la próxima elección:
 $$
-V = b_0 + \delta p\, b_1 ,
-$$ {#eq-base}
-donde $b_0$ es el retorno presente y $b_1$ el futuro. Aun con $\delta \approx 1$, un $p$ bajo hace poco atractivas las inversiones de retorno tardío. Si una actividad rinde rápido y otra lento, una caída de $p$ reduce el atractivo relativo de la lenta.
-
-## Supuestos
-
-Un alcalde gobierna durante un período y toma dos decisiones al comienzo:
-
-- $k \in \{0,1\}$: postular y construir una plaza nueva. La financia un nivel de gobierno superior, así que no cuesta presupuesto municipal hoy. Se inaugura antes de la elección y le da al alcalde un reconocimiento $v_N B$, donde $B$ es su beneficio social y $v_N$ la fracción que se convierte en crédito político. Deja una mantención futura de costo $\gamma$, que paga quien gobierne el período siguiente.
-- $m \in \{0,1\}$: mantener las plazas existentes. Cuesta $c$ del presupuesto municipal hoy. Su beneficio social $H$ se materializa el período siguiente, y el alcalde que siga en el cargo recibe un crédito $v_M H$.
-
-Al final del período hay elección. Sea $e \in \{0,1\}$ un indicador de si el alcalde puede repostular.
-
-- Si $e = 1$, es reelecto con probabilidad $P(k) = \pi + \theta k$. Aquí $\pi$ es su seguridad electoral y $\theta > 0$ el efecto de inaugurar sobre la reelección. La mantención no afecta la probabilidad de reelección porque no se ve.
-- Si $e = 0$, no puede seguir: $P = 0$.
-
-Quien sigue en el cargo recibe el valor de continuar $V$, el crédito de la mantención y paga la mantención de la obra nueva. El alcalde también puede valorar el bienestar de la comuna con un peso $\alpha \ge 0$ (motivación de servicio público), donde el bienestar neto es
+\delta\, P(l, \sigma c, \pi)\,(V + h\, l),
 $$
-W(k, m) = k\,(B - \beta\gamma) + m\,(\beta H - c),
-$$
-con $\beta$ el descuento social.
+donde $l$ es el esfuerzo legislativo, $c$ el de campaña, $\pi$ la seguridad electoral, $V$ el valor de seguir en el cargo y $\delta$ el descuento. A esto se refiere la idea de **horizonte de apropiación**. Una inversión que rinde tarde resulta menos atractiva para quien quizás no esté en el cargo cuando rinda.
 
-La utilidad esperada del alcalde es
+En esa expresión, la probabilidad $P$ también depende del esfuerzo, así que el político influye con sus actos en su propia permanencia. Este trabajo conserva esa estructura y la lleva a las decisiones de un alcalde, con cuatro cambios:
+
+| Elemento | @dalborossi2011 | Esta extensión |
+|:------|:-----------|:-----------------|
+| Decisión | Cuánto esfuerzo legislativo y de campaña hacer | Qué obra inaugurar y si mantener lo existente |
+| Qué influye en la reelección | Ambos esfuerzos | Solo la obra, porque los votantes no ven la mantención |
+| Regla institucional | Duración del mandato: todos enfrentan una elección | Posibilidad de repostular: algunos ya no la enfrentan |
+| Costos futuros | No hay | La obra deja una mantención que paga quien gobierne después |
+
+Si solo importara el horizonte de apropiación, un alcalde sin futuro político se volcaría hacia lo que rinde de inmediato y dejaría de lado lo que rinde después. Con estos cambios se puede ver en qué condiciones ocurre eso.
+
+# El juego {#sec-juego}
+
+**Jugadores.** Un alcalde y los votantes de su comuna.
+
+**Decisiones del alcalde.** Toma dos:
+
+- *Qué inaugurar*, $j$: nada ($\varnothing$), un mejoramiento ($R$, de renovar) o una obra nueva ($N$).
+- *Si mantiene* las plazas existentes: $m = 1$ si lo hace y $m = 0$ si no.
+
+**Secuencia.**
+
+1. Todos saben si el alcalde puede repostular ($e = 1$) o no ($e = 0$).
+2. El alcalde elige $j$ y $m$.
+3. Se inaugura la obra. Los votantes la ven, pero no saben si hubo mantención.
+4. Hay elección. Si $e = 1$, los votantes deciden si el alcalde sigue.
+5. En el período siguiente se conocen los frutos de la mantención, y quien gobierne paga la mantención de la obra inaugurada.
+
+**Votantes.** Evalúan al alcalde por lo que ven y lo reeligen si su popularidad previa $\mu$ más la visibilidad de la obra $s_j$ supera un imprevisto de campaña $\xi$, distribuido uniformemente en $[-\tfrac{1}{2\phi}, \tfrac{1}{2\phi}]$. La probabilidad de reelección es entonces
 $$
-U^e(k, m) = k\, v_N B - c\, m + e\,\delta\,(\pi + \theta k)\,\big[V + m\, v_M H - k\,\gamma\big] + \alpha\, W(k, m).
+P_j = \Pr(\xi \le \mu + s_j) = \underbrace{\tfrac12 + \phi\mu}_{\pi} + \underbrace{\phi s_j}_{\theta_j} .
+$$ {#eq-votantes}
+Aquí $\pi$ es la **seguridad electoral** del alcalde y $\theta_j$, el **efecto electoral** de inaugurar $j$. No inaugurar no aporta ($\theta_\varnothing = 0$). Es una regla de voto retrospectivo, como en @ferejohn1986, pero aquí se toma como dada y no se deriva como la mejor regla posible para los votantes.
+
+**Preferencias del alcalde.** Su utilidad es
+$$
+U^e(j, m) = \underbrace{v B_j}_{\substack{\text{crédito por}\\\text{inaugurar}}} - \underbrace{c\, m}_{\substack{\text{costo de}\\\text{mantener}}} + \underbrace{e\,\delta\, (\pi + \theta_j)}_{\substack{\text{futuro, si sigue}\\\text{en el cargo}}} \big[\, V + m\,h - \gamma_j \,\big] + \underbrace{\alpha\, W(j, m)}_{\substack{\text{vocación}\\\text{de servicio}}} ,
 $$ {#eq-utilidad}
+con $W(j,m) = B_j - \beta\gamma_j + m(\beta H - c)$, el bienestar neto de la comuna.
 
-Las tres fuerzas del capítulo 2 aparecen en esta expresión. El **retorno presente** de inaugurar es $v_N B$. El **horizonte de apropiación** es el factor $\delta(\pi + \theta k)$, que multiplica todo lo que el alcalde recibe o paga después. La **rendición de cuentas** es el término $\theta$: inaugurar aumenta la probabilidad de seguir en el cargo, como en @ferejohn1986 y en el mecanismo de *accountability* de @dalborossi2011.
+| Símbolo | Significado |
+|:---|:-----------------------------|
+| $B_j$, $v$ | Beneficio social de la obra $j$ y fracción que se convierte en crédito político inmediato |
+| $c$ | Costo presente de mantener, que paga el municipio |
+| $V$ | Valor de seguir en el cargo |
+| $h$ | Crédito político de haber mantenido; solo lo recibe quien sigue |
+| $\gamma_j$ | Mantención futura que deja la obra $j$; la paga quien gobierne |
+| $H$ | Beneficio social futuro de mantener |
+| $\delta$, $\beta$ | Descuento del alcalde y de la sociedad |
+| $\alpha \ge 0$ | Cuánto le importa al alcalde el bienestar de la comuna |
 
-## Resultados
+**Restricciones.** Todos los parámetros de costo y beneficio son positivos o cero, con $\delta, h, \pi > 0$. Se supone además que:
 
-La ganancia de mantener, dado $k$, es
-$$
-\Delta_m^e(k) = U^e(k,1) - U^e(k,0) = -c + \alpha(\beta H - c) + e\,\delta\,(\pi + \theta k)\, v_M H .
-$$
-La ganancia de construir, dado $m$, es
-$$
-\Delta_k^e(m) = v_N B + \alpha(B - \beta\gamma) + e\,\delta\Big[\theta\,(V + m\, v_M H) - (\pi + \theta)\,\gamma\Big].
-$$
+- La obra nueva deja más mantención que el mejoramiento: $\gamma_N > \gamma_R \ge \gamma_\varnothing = 0$.
+- La obra nueva se ve al menos tanto como el mejoramiento: $\theta_N \ge \theta_R > 0$, con $\pi + \theta_N < 1$.
+- La obra no cuesta presupuesto municipal hoy, porque la financia otro nivel de gobierno.
+- Conviene seguir en el cargo aun pagando la mantención heredada: $V > \gamma_N$.
+
+# Un ejemplo numérico {#sec-ejemplo}
+
+```{r}
+#| label: ejemplo
+U <- function(j, m, e, V) {
+  B <- c(0, 10, 12)[j]; th <- c(0, .10, .15)[j]; g <- c(0, 5, 20)[j]
+  B - 4 * m + e * .9 * (.5 + th) * (V + 10 * m - g)
+}
+tab <- expand.grid(j = 1:3, m = 0:1) |> arrange(j, m)
+val <- list(U(tab$j, tab$m, 0, 60), U(tab$j, tab$m, 1, 60), U(tab$j, tab$m, 1, 250))
+stopifnot(sapply(val, which.max) == c(5, 4, 6))
+```
+
+Supongamos un alcalde sin vocación de servicio ($\alpha = 0$), con $v = 1$, $\delta = 0{,}9$, $\pi = 0{,}5$, $c = 4$ y $h = 10$. La obra nueva tiene $B_N = 12$, $\theta_N = 0{,}15$ y $\gamma_N = 20$. El mejoramiento tiene $B_R = 10$, $\theta_R = 0{,}10$ y $\gamma_R = 5$. La @tbl-ejemplo muestra su utilidad en los seis planes posibles, con el mejor en negrita.
+
+\Needspace{13\baselineskip}
+
+```{r}
+#| label: tbl-ejemplo
+#| tbl-cap: "Utilidad del alcalde en cada plan. En negrita, el plan óptimo de cada columna."
+f <- function(x) { s <- num(x, 1); s[which.max(x)] <- paste0("**", s[which.max(x)], "**"); s }
+data.frame(Inaugura = c("Nada", "Mejoramiento", "Obra nueva")[tab$j], Mantiene = c("No", "Sí")[tab$m + 1],
+           a = f(val[[1]]), b = f(val[[2]]), c = f(val[[3]])) |>
+  kable(col.names = c("Inaugura", "Mantiene", "Impedido", "Puede repostular, V = 60", "Puede repostular, V = 250"),
+        align = "llrrr")
+```
+
+El impedido no mantiene, porque pagaría 4 hoy y no estaría en el cargo para recibir el crédito. También prefiere la obra nueva, cuya mantención de 20 pagará su sucesor. En quien puede repostular, la decisión depende de cuánto valora el cargo. Si lo valora poco ($V = 60$), elige el mejoramiento para no tener que pagar después esa cuenta. Si lo valora mucho ($V = 250$), elige la obra nueva porque lo ayuda más a ganar.
+
+# Equilibrio y resultados {#sec-equilibrio}
+
+El juego se resuelve de atrás hacia adelante. Los votantes siguen la @eq-votantes. El alcalde la anticipa y elige el plan $(j, m)$ que maximiza la @eq-utilidad. Primero se determina, para cada obra $j$, si conviene mantener, y después se comparan las tres opciones de $j$. Las demostraciones están en el Apéndice A.
+
+## La decisión de mantener
 
 ::: {#prp-mantencion}
-## Mantención y reelección
-El alcalde que puede repostular tiene mayor ganancia de mantener que el que no puede:
+## Mantención en equilibrio
+El alcalde mantiene si y solo si el costo $c$ no supera un umbral. Para el impedido y para el que puede repostular y eligió $j$, los umbrales son
 $$
-\Delta_m^1(k) - \Delta_m^0 = \delta\,(\pi + \theta k)\, v_M H > 0 .
+\bar c^{\,0} = \frac{\alpha\beta H}{1 + \alpha}, \qquad
+\bar c^{\,1}_j = \frac{\alpha\beta H + \delta(\pi + \theta_j)h}{1 + \alpha},
+\qquad\text{con}\quad \bar c^{\,0} < \bar c^{\,1}_\varnothing < \bar c^{\,1}_R \le \bar c^{\,1}_N .
 $$
-Por lo tanto, mantiene al menos tanto como el impedido. Entre los que pueden repostular, la ganancia de mantener aumenta con la seguridad electoral $\pi$.
+Por lo tanto, a igualdad de los demás parámetros, siempre que el impedido mantiene, el que puede repostular también lo hace.
 :::
 
-::: {.proof}
-Se resta $\Delta_m^0 = -c + \alpha(\beta H - c)$ de $\Delta_m^1(k)$. Como $\delta, v_M, H > 0$ y $\pi + \theta k > 0$, la diferencia es positiva. La derivada respecto de $\pi$ es $\delta v_M H > 0$.
-:::
+Al impedido solo lo mueve su vocación de servicio. Quien puede repostular considera además el crédito futuro $h$, que recibirá con probabilidad $\pi + \theta_j$. Según cuánto cueste mantener, hay tres casos posibles:
+
+| Costo de mantener | Impedido | Puede repostular |
+|:-----------|:---|:---|
+| Bajo: $c \le \bar c^{\,0}$ | Mantiene | Mantiene |
+| Intermedio: $\bar c^{\,0} < c \le \bar c^{\,1}_j$ | No mantiene | Mantiene |
+| Alto: $c > \bar c^{\,1}_j$ | No mantiene | No mantiene |
+
+El límite a la reelección cambia la conducta solamente en el caso intermedio.
+
+## La decisión de inaugurar
+
+El impedido elige la obra $j$ con mayor $(v + \alpha)B_j - \alpha\beta\gamma_j$. Quien puede repostular suma a esa cuenta el efecto de la obra sobre su futuro.
 
 ::: {#prp-construccion}
-## Construcción y reelección: dos fuerzas opuestas
-El alcalde que puede repostular tiene mayor ganancia de construir que el impedido si y solo si
+## Dos fuerzas opuestas
+Dado $m$, la ganancia de inaugurar $j \in \{R, N\}$, en vez de nada, difiere entre el alcalde que puede repostular y el impedido en
 $$
-\theta\,(V + m\, v_M H) > (\pi + \theta)\,\gamma .
+T_j = \delta\Big[\underbrace{\theta_j\,(V + m h)}_{\text{motivo electoral}} - \underbrace{(\pi + \theta_j)\,\gamma_j}_{\text{cuenta al sucesor}}\Big].
 $$
+Poder repostular aumenta el incentivo a inaugurar si y solo si $T_j > 0$.
 :::
 
-::: {.proof}
-$\Delta_k^1(m) - \Delta_k^0 = \delta\big[\theta(V + m v_M H) - (\pi + \theta)\gamma\big]$, y $\delta > 0$.
-:::
+El primer término es el **motivo electoral**: inaugurar ayuda a ganar, y ganar vale $V + mh$. El segundo es la **cuenta al sucesor**: quien sigue en el cargo paga la mantención de lo que construyó, mientras que el impedido se la deja a otro. Igual que en @dalborossi2011, un horizonte más corto produce efectos opuestos, y la teoría por sí sola no dice cuál domina.
 
-La @prp-construccion reproduce la ambigüedad de @dalborossi2011. El lado izquierdo es el **motivo electoral**: inaugurar ayuda a ganar, y ganar vale $V$. El lado derecho es la **cuenta al sucesor**: el alcalde que sigue paga la mantención de lo que construyó; el impedido no la paga nunca. Si el cargo vale mucho y la obra es muy visible, el alcalde que puede repostular construye más; si la mantención que deja la obra es cara, construye menos. El signo es una pregunta empírica.
+## Obra nueva o mejoramiento
 
-::: {#prp-sucesor}
-## La cuenta al sucesor
-El costo futuro $\gamma$ de una obra nueva pesa $\delta(\pi + \theta) + \alpha\beta$ en la decisión del alcalde que puede repostular y solo $\alpha\beta$ en la del impedido. Si $\alpha = 0$, el impedido construye cualquier obra con $v_N B > 0$, aunque su beneficio neto $B - \beta\gamma$ sea negativo.
-:::
-
-::: {.proof}
-Se lee el coeficiente de $\gamma$ en $\Delta_k^e(m)$. Con $e = 0$ y $\alpha = 0$, $\Delta_k^0 = v_N B > 0$.
-:::
-
-Además, para el alcalde que puede repostular, construir y mantener son complementarios: $\partial^2 U^1 / \partial k\, \partial m = \delta\theta v_M H > 0$. Inaugurar aumenta la probabilidad de seguir en el cargo y, con ella, el valor de haber mantenido. Para el impedido, las dos decisiones son independientes.
-
-## Obra nueva frente a mejoramiento
-
-Supongamos ahora que el alcalde que decide inaugurar puede elegir entre una obra nueva ($j = N$) y un mejoramiento ($j = R$). Ambas se inauguran y se ven igual ($\theta$ común), pero la obra nueva deja una mantención futura mayor: $\gamma_N > \gamma_R \ge 0$. Sus beneficios sociales son $B_N$ y $B_R$. Condicional a inaugurar algo, la ventaja de elegir la obra nueva es
-$$
-D^e = v_N (B_N - B_R) + \alpha\,(B_N - B_R - \beta(\gamma_N - \gamma_R)) - e\,\delta\,(\pi + \theta)\,(\gamma_N - \gamma_R).
-$$
+La comparación entre las dos obras ayuda a separar esas fuerzas. Sea $D^e$ la ganancia de elegir la obra nueva en vez del mejoramiento. El primer resultado supone que ambas se ven igual.
 
 ::: {#prp-composicion}
-## Composición de lo que se inaugura
-Si la obra nueva y el mejoramiento son igual de visibles, el impedido prefiere la obra nueva en mayor medida que el alcalde que puede repostular:
+## Composición con igual visibilidad
+Si $\theta_N = \theta_R = \theta$, el impedido se inclina más por la obra nueva:
 $$
-D^0 - D^1 = \delta\,(\pi + \theta)\,(\gamma_N - \gamma_R) > 0 .
+D^0 - D^1 = \delta\,(\pi + \theta)(\gamma_N - \gamma_R) > 0 .
 $$
 :::
 
-::: {.proof}
-Se resta $D^1$ de $D^0$; todos los términos que no dependen de $e$ se cancelan. Como $\gamma_N > \gamma_R$ y $\delta(\pi + \theta) > 0$, la diferencia es positiva.
+Cuando ambas obras ayudan igual a ganar, el motivo electoral se cancela y solo queda la cuenta al sucesor. Pero es probable que una plaza nueva se note más que una renovada, y en ese caso el motivo electoral vuelve a influir.
+
+::: {#prp-visibilidad}
+## Composición con distinta visibilidad
+Si $\theta_N > \theta_R$, entonces, dado $m$, el alcalde que puede repostular se inclina más por la obra nueva que el impedido si y solo si
+$$
+V + m h > \hat V \equiv \gamma_R + (\pi + \theta_N)\,\frac{\gamma_N - \gamma_R}{\theta_N - \theta_R} .
+$$
 :::
 
-La @prp-composicion es más limpia que la @prp-construccion porque el motivo electoral, que empuja a inaugurar cualquier cosa, se cancela al comparar dos obras igual de visibles. Lo que queda es la cuenta al sucesor. Si la obra nueva fuera más visible que el mejoramiento, reaparecería una fuerza opuesta y el resultado volvería a ser empírico.
+El umbral $\hat V$ compara lo que cuesta de más la obra nueva ($\gamma_N - \gamma_R$) con lo que se ve de más ($\theta_N - \theta_R$). Si la diferencia de visibilidad tiende a cero, $\hat V$ tiende a infinito y se vuelve a la @prp-composicion. La @fig-umbral muestra las dos zonas.
 
-## Extensiones
+![Qué fuerza domina según el efecto electoral de la obra nueva y el valor de seguir en el cargo. Parámetros del ejemplo de la @tbl-ejemplo, con $m = 1$. La curva es $\hat V - h$.](../figs/fig0_modelo_umbral.png){#fig-umbral width="88%"}
 
-**Cercanía de la elección.** Si el efecto de inaugurar sobre la reelección es mayor para las obras que se inauguran cerca de la elección ($\theta$ crece al acercarse la votación), el alcalde que puede repostular concentra las inauguraciones antes de la elección. El impedido no tiene ese ciclo, porque $\theta$ no entra en su decisión.
+## La relación entre inaugurar y mantener {#sec-complemento}
 
-**Continuidad de la coalición.** Si al impedido le importa que su coalición conserve la alcaldía, con peso $\lambda \in [0, 1]$ y probabilidad $\pi_c + \theta_c k$, en @eq-utilidad se reemplaza $e\,\delta(\pi + \theta k)$ por $\lambda\,\delta(\pi_c + \theta_c k)$. Las diferencias entre alcaldes que pueden y no pueden repostular se achican a medida que $\lambda$ se acerca a 1.
+El título de este trabajo contrapone inaugurar y mantener, pero en el modelo una cosa puede favorecer a la otra. En la @prp-mantencion, el umbral de mantención de quien puede repostular crece con $\theta_j$. Mientras mayor es el beneficio electoral de la obra que inaugura, mayor es el costo de mantención que está dispuesto a asumir, porque la obra aumenta su probabilidad de seguir en el cargo y de recibir el crédito por haber mantenido.
 
-**Financiamiento externo.** La obra se construye solo si el nivel superior aprueba la postulación, con probabilidad $q$. Esto multiplica los términos de $k$ por $q$ y no cambia el signo de las proposiciones. La afinidad política entre el alcalde y el gobernador regional puede afectar $q$ y debe controlarse.
+Ese resultado supone que la obra y la mantención se pagan con fuentes distintas y no compiten entre sí. Si comparten presupuesto o personal municipal, hacer ambas cosas a la vez puede tener un costo adicional, que llamaremos $\kappa \ge 0$.
 
-**Mantención atrasada y conservación.** Si una plaza no se mantiene ($m = 0$), se deteriora y, con alguna probabilidad, el período siguiente necesita una conservación financiada como inversión. La conservación es entonces la huella observable de la mantención que no se hizo: las comunas cuyo alcalde mantuvo poco deberían postular más conservaciones en el período siguiente.
+::: {#prp-complemento}
+## Complementariedad
+Inaugurar la obra $j$ cambia el costo máximo de mantención que el alcalde acepta en
+$$
+\frac{e\,\delta\,\theta_j h - \kappa}{1 + \alpha} .
+$$
+(a) Para quien puede repostular, inaugurar y mantener se refuerzan si $\delta\theta_j h > \kappa$, y compiten si $\delta\theta_j h < \kappa$.
+(b) Para el impedido nunca se refuerzan: son independientes si $\kappa = 0$ y compiten si $\kappa > 0$.
+:::
 
-**Conservación como sustituto financiero.** Un municipio con poco presupuesto propio puede postular como conservación lo que en el fondo es mantención, para que la financie el gobierno regional. Este canal es financiero, no político: predice más conservación cuando caen los ingresos propios, sin relación con el horizonte del alcalde.
+La relación entre expandir y conservar la infraestructura depende, entonces, de quién paga cada cosa y de si el alcalde puede seguir en el cargo. Cualquiera sea el valor de $\kappa$, esa relación debería ser más débil entre los impedidos, y esto se puede contrastar con datos.
+
+## De los incentivos a las decisiones {#sec-decisiones}
+
+Las proposiciones anteriores comparan incentivos, es decir, cuánto gana un alcalde con una opción frente a otra. Que cambie un incentivo no significa que cambie la decisión. Un alcalde al que le conviene por lejos construir lo seguirá haciendo aunque pierda parte del motivo electoral. En la @tbl-ejemplo, el impedido y el que valora mucho el cargo ($V = 250$) eligen la misma obra por razones distintas.
+
+El límite a la reelección cambia la conducta de los alcaldes que estaban cerca de la indiferencia, y por eso su efecto se busca en el promedio de muchas comunas. Para conectar el modelo con ese promedio, supongamos que en cada oportunidad de proyecto influyen también factores locales que no se observan, como un terreno disponible o una petición vecinal. Si esos factores siguen la distribución habitual de los modelos de elección discreta (logit), con dispersión $\sigma$, la razón esperada entre obras nuevas y mejoramientos es
+$$
+\frac{E[n_N]}{E[n_R]} = \exp\!\left(\frac{D^e}{\sigma}\right).
+$$ {#eq-logit}
+En promedio, las decisiones se mueven en la misma dirección que los incentivos. Cuánto se mueven depende de $\sigma$. Si los factores locales pesan mucho, un cambio real en los incentivos puede ser muy difícil de detectar en los datos.
+
+# Hipótesis {#sec-hipotesis}
+
+Las hipótesis comparan a los alcaldes impedidos de repostular con los que pueden hacerlo, y se refieren al promedio de las decisiones de cada grupo.
+
+**H1. Mantención.** *Los alcaldes impedidos gastan menos en mantención que los que pueden repostular*, porque no estarán en el cargo para recibir el crédito político de haber mantenido (@prp-mantencion).
+
+**H2. Cantidad de obras.** *Los alcaldes impedidos postulan una cantidad distinta de obras.* Al perder la reelección pierden dos incentivos opuestos (@prp-construccion), y el modelo no dice cuál pesa más:
+
+- H2a: postulan menos obras, si predomina la pérdida del motivo electoral.
+- H2b: postulan más obras, si predomina la posibilidad de dejar la cuenta al sucesor.
+
+**H3. Tipo de obra.** *Los alcaldes impedidos postulan una combinación distinta de obras nuevas y mejoramientos* (@prp-composicion y @prp-visibilidad):
+
+- H3a: se inclinan menos por la obra nueva, si esta es más visible y predomina el motivo electoral.
+- H3b: se inclinan más por la obra nueva, si predomina la cuenta al sucesor.
+
+**H4. Complementariedad (exploratoria).** *La relación entre inaugurar y mantener es más débil entre los alcaldes impedidos* (@prp-complemento), porque para ellos la obra no aumenta la posibilidad de recibir el crédito por mantener.
+
+Cada hipótesis depende de ciertas condiciones, que se resumen en la @tbl-condiciones. Cuando una de ellas falla, la ausencia del efecto no permite descartar el mecanismo.
+
+| | Condiciones para que se cumpla | Qué estimación la contradiría |
+|:--|:-----------------------------|:---------------|
+| H1 | Mantener da crédito político futuro ($h > 0$). Hay alcaldes con costos intermedios. Inaugurar no impide mantener ($\kappa$ bajo). El gasto observado refleja decisiones del período | Un intervalo que descarte reducciones relevantes de la mantención entre los impedidos |
+| H2 | Los dos tipos de obra responden en la misma dirección. Las dos fuerzas no se compensan | Un intervalo estrecho en torno a cero. El signo solo indica qué fuerza predomina |
+| H3 | La obra nueva deja más mantención que el mejoramiento ($\gamma_N > \gamma_R$). Para H3a, además, es más visible ($\theta_N > \theta_R$) y seguir en el cargo vale lo suficiente ($V + mh > \hat V$) | Igual que en H2 |
+| H4 | Inaugurar ayuda a ganar ($\theta_j > 0$) y mantener da crédito ($h > 0$) | Un intervalo que descarte una relación claramente más débil entre los impedidos |
+
+: Condiciones de cada hipótesis. {#tbl-condiciones}
+
+Un coeficiente no significativo no basta para contradecir una hipótesis. Si su intervalo de confianza es estrecho y está en torno a cero, los datos indican que el efecto es nulo o muy pequeño. Si el intervalo es amplio e incluye el cero, la estimación es inconclusa, porque los datos son compatibles tanto con la ausencia de efecto como con efectos de tamaño importante. No se fijó de antemano desde qué tamaño un efecto es relevante, así que en los resultados se informa qué magnitudes descarta cada intervalo.
+
+H1, H2 y H3 se formularon antes de estimar. H4 y el umbral de visibilidad que da origen a H3a se desarrollaron después de ver los primeros resultados. Por eso H4 se trata como exploratoria, y un resultado a favor de H3a debe leerse con cautela.
+
+El modelo permite además otras pruebas, que se presentan en el Apéndice B. La principal examina si las diferencias entre alcaldes cambian según su seguridad electoral. Las otras consideran la visibilidad de las obras, el calendario electoral y los estudios que no se inauguran.
+
+También hay una explicación alternativa, ligada al financiamiento. Si la obra la paga otro nivel de gobierno y la mantención la paga el municipio, todos los alcaldes tienen razones para preferir la obra, puedan o no repostular. El diseño de este trabajo puede detectar el componente electoral, pero no mide cuánto pesa el financiero.
 
 ## Alcances del modelo
 
-El modelo trata a los votantes como no estratégicos: $\theta$ resume cómo responden a las inauguraciones, sin derivarlo de una regla de voto retrospectivo como en @ferejohn1986. Las decisiones son binarias y de un solo período. Una extensión natural endogeniza la regla de voto y la selección de tipos de alcalde [@besley2006].
+Los votantes del modelo juzgan lo que ven y no deducen que un alcalde que inaugura pudo haber dejado de mantener. Una extensión podría derivar su regla de voto, como hace @ferejohn1986. El modelo tampoco considera a la coalición del alcalde. Si al impedido le importa que gane un sucesor de su sector, se comportará de forma más parecida a quien puede repostular y las diferencias serán menores.
 
-# Hipótesis
+Como hay un solo período, quedan fuera los ciclos en que una plaza se deteriora y luego se renueva. Tampoco se modela la aprobación externa de las obras. Si cada una se aprueba con probabilidad $q$, sus términos se ponderan por $q$, y esa es otra razón para mirar postulaciones y no asignaciones.
 
-| | Hipótesis | Fuente en el modelo |
-|--|------------------------------------------|----------------|
-| H1 | Los alcaldes impedidos de repostular gastan menos en mantención por metro cuadrado. Entre los que pueden repostular, los más seguros electoralmente mantienen más. | @prp-mantencion |
-| H2 | La diferencia en obras inaugurables (nuevas y mejoramientos) entre alcaldes que pueden y no pueden repostular tiene signo ambiguo. Los que pueden repostular concentran las postulaciones antes de la elección; los impedidos no. | @prp-construccion y cercanía de la elección |
-| H3 | Dentro de lo que se inaugura, los impedidos postulan una mayor proporción de obras nuevas frente a mejoramientos. | @prp-composicion |
-| H4 | Las obras nuevas que dejan los alcaldes impedidos aumentan la mantención del período siguiente, sobre todo cuando cambia el alcalde. Las comunas que mantuvieron poco postulan más conservaciones después. | @prp-sucesor y mantención atrasada |
-| H5 | Las diferencias de H1 a H4 son menores cuando la coalición del alcalde impedido tiene buenas probabilidades de conservar la alcaldía. | Continuidad de la coalición |
-| H6 | Las obras que originan el gobierno regional o el MINVU, y los estudios y diseños que no se inauguran, no siguen el ciclo ni la elegibilidad del alcalde. | Prueba de falsificación |
+# Interpretación del modelo {#sec-interpretacion}
 
-La **explicación rival** es puramente financiera: si la obra la paga otro y la mantención el municipio, se construye más y se mantiene menos aunque no haya política, y la conservación sustituye a la mantención cuando faltan recursos propios. Esa explicación no predice diferencias por elegibilidad ni por cercanía de la elección, que es lo que contrastan H1 a H3 y H6.
+Partí de la idea de que un alcalde que está por dejar el cargo tendría más incentivos para inaugurar obras y menos para mantener las que ya existen. El modelo muestra que el asunto es menos directo, porque una obra da beneficios electorales, pero también deja obligaciones una vez construida. Un alcalde que puede repostular tiene razones para inaugurar, ya que eso puede ayudarlo a ganar, y también para no construir demasiado, porque quizás le toque pagar los costos después. Cuando ya no puede repostular, pierde ambos incentivos a la vez.
 
-# Datos
+El modelo también muestra que inaugurar y mantener pueden complementarse. Si una obra aumenta la probabilidad de reelección, también aumenta la posibilidad de que el alcalde siga en el cargo para recibir los beneficios políticos de haber mantenido los espacios existentes. Esto importa sobre todo cuando la inversión inicial y la mantención pueden financiarse con fuentes distintas.
 
-La base es un panel comuna-año (345 comunas) que une cuatro fuentes por código de comuna:
+Desde el diseño de espacios públicos, uno de los supuestos más discutibles es que una obra nueva siempre genera más obligaciones de mantención que un mejoramiento. Construir una plaza agrega superficie, pero lo que cuesta mantenerla depende también del diseño, los materiales, la vegetación y el equipamiento. Un mejoramiento con componentes caros de operar podría terminar costando más que una plaza nueva de baja mantención. Por eso, la distinción entre ambos tipos de proyecto es solo una aproximación a sus diferencias de costo futuro.
 
-| Concepto | Medida | Fuente | Cobertura |
-|---|---|---|---|
-| Mantención | Gasto en mantención de jardines de la comunidad por m² de área verde mantenida | SINIM | 2008–2025 |
-| Obras | Postulaciones municipales de plazas, parques y áreas verdes por año de primera aparición, separadas en obra nueva, mejoramiento y conservación | BIP histórico (MDSF) | 1997–2027 |
-| Horizonte | Repostulación, margen, períodos seguidos, impedimento para repostular | Servel | 2012–2024 |
-| Financiamiento externo | Transferencias de capital a municipios; porcentaje de inversión con recursos externos | Ley 19.862; SINIM | 2014– |
+\newpage
 
-```{r}
-#| label: tbl-servel
-#| tbl-cap: "Elecciones de alcalde por comuna, según los datos del Servel."
-servel |>
-  group_by(Elección = anio) |>
-  summarise(
-    Comunas = n(),
-    `Alcalde repostula` = sum(incumbente_repostula, na.rm = TRUE),
-    `Alcalde reelecto` = sum(incumbente_gana, na.rm = TRUE),
-    `Margen mediano` = round(median(margen), 3),
-    `Impedido en la siguiente` = sum(impedido_proxima, na.rm = TRUE)
-  ) |>
-  knitr::kable()
-```
+# Parte II. Evidencia {.unnumbered}
 
-En la @tbl-servel, 2012 no tiene alcalde en ejercicio identificado porque faltan los datos de 2008. La columna "Impedido en la siguiente" cuenta electos con tres períodos seguidos dentro de los datos, así que solo es completa para 2021.
+# Del modelo a los datos {#sec-datos}
+
+La segunda parte traslada el mecanismo de @dalborossi2011 a los municipios chilenos. La @tbl-mapa muestra con qué variable se mide cada elemento del modelo.
+
+| Objeto del modelo | Variable | Fuente |
+|:--------|:---------------------|:------|
+| $e$: puede repostular | Si el alcalde electo en 2021 llevaba tres períodos seguidos | Servel |
+| $m$: mantener | Gasto contratado en mantención de jardines por m² de área verde | SINIM |
+| $j = N$: obra nueva | Postulaciones que empiezan con "construcción" o "instalación" | BIP |
+| $j = R$: mejoramiento | Postulaciones de "mejoramiento", "reposición", "recuperación" y similares | BIP |
+| $\pi$: seguridad electoral (Apéndice B) | Margen de victoria en 2021 | Servel |
+
+: Correspondencia entre el modelo y los datos. {#tbl-mapa}
+
+La base es un panel de 345 comunas entre 2008 y 2025, que une el Sistema Nacional de Información Municipal (SINIM), el Banco Integrado de Proyectos (BIP) y los resultados electorales del Servel. Las estimaciones principales usan los años 2017 a 2024.
+
+Un mismo proyecto puede postular varios años seguidos, por lo que cada código se cuenta una sola vez, cuando aparece por primera vez. La postulación suele hacerse el año anterior al presupuestario, así que cada obra se asigna a ese año, que aquí se llama *año de decisión*.
+
+Se usan dos muestras. La de espacio público incluye plazas, parques y áreas verdes, y es la más cercana a la pregunta. La de todas las obras municipales es más numerosa y permite estimaciones más precisas, aunque se aleja del modelo porque incluye, por ejemplo, la reposición de vehículos municipales. El Apéndice B muestra los resultados sin ellos.
+
+\Needspace{11\baselineskip}
 
 ```{r}
 #| label: tbl-bip
-#| tbl-cap: "Obras municipales de espacio público en el BIP por período alcaldicio y tipo (año de primera postulación)."
-obras <- read_csv("../datos/bip_ep_obras.csv.gz", show_col_types = FALSE)
-obras |>
+#| tbl-cap: "Obras de espacio público en el BIP, por año presupuestario de primera postulación."
+leer("bip_ep_obras.csv.gz") |>
   filter(anio_primera >= 2009, anio_primera <= 2024) |>
   mutate(Período = cut(anio_primera, c(2008, 2012, 2016, 2021, 2024),
                        labels = c("2009–2012", "2013–2016", "2017–2021", "2022–2024"))) |>
   count(Período, tipo) |>
   tidyr::pivot_wider(names_from = tipo, values_from = n) |>
-  transmute(Período, `Obra nueva` = nueva, Mejoramiento = mejoramiento,
-            Conservación = conservacion, `Otra (estudios y otros)` = otro,
-            `% nueva entre inaugurables` = round(100 * nueva / (nueva + mejoramiento))) |>
-  knitr::kable()
+  transmute(Período, `Obra nueva` = nueva, Mejoramiento = mejoramiento, Conservación = conservacion,
+            `Estudios y otros` = otro, `% obra nueva*` = round(100 * nueva / (nueva + mejoramiento))) |>
+  kable()
 ```
 
-La @tbl-bip muestra que la proporción de obras nuevas entre lo que se inaugura cae de un período a otro. H3 se contrasta como diferencia respecto de esa tendencia común, comparando alcaldes que pueden y no pueden repostular dentro de un mismo período. La comuna de cada obra se asigna por el nombre del municipio que la postula, porque los códigos de comuna del BIP cambian con las reformas territoriales.
+\* Porcentaje sobre la suma de obras nuevas y mejoramientos.
 
-![Obras municipales de espacio público en el BIP, por año presupuestario de primera postulación y tipo de obra. Las líneas discontinuas marcan las elecciones municipales. La figura describe los datos; no controla por nada.](../figs/fig2_bip_ep_tipos.png){#fig-bip width="100%"}
+## Menos obras nuevas y más mejoramientos {#sec-patron}
 
-La @fig-bip muestra la misma información año a año. Las postulaciones suben antes de algunas elecciones: obras nuevas en 2011–2012 y mejoramientos en 2022–2023. El año es el presupuestario al que se postula, y la postulación suele hacerse el año calendario anterior. Desde 2013 los mejoramientos superan a las obras nuevas, y la conservación se mantiene baja todo el período. El alza de 2026 debe revisarse contra la completitud del registro antes de interpretarla.
+```{r}
+per <- function(f) leer(f) |> filter(anio %in% 2009:2024) |>
+  group_by(k = cut(anio, c(2008, 2012, 2016, 2021, 2024), labels = FALSE)) |>
+  summarise(N = sum(n_nueva), R = sum(n_mejoramiento), a = n_distinct(anio)) |> mutate(s = round(100 * N / (N + R)))
+pe <- per("bip_ep_panel_comuna_anio.csv"); pt <- per("bip_todas_panel_comuna_anio.csv")
+stopifnot(pe$s[1] - pe$s[4] == 31)
+```
 
-**Advertencias.** El BIP registra lo que el alcalde postula, no lo que recibe, y no incluye todas las obras con fondos propios ni gran parte del PMU. En el BIP, la marca `NUEVO` no identifica la primera postulación, por eso se usa el año de primera aparición del código. SINIM es autoinformado y debe deflactarse. El stock de plazas de SINIM no mide la decisión del alcalde, porque incluye cesiones de loteos y obras del MINVU.
+En espacio público, la proporción de obra nueva cae `r pe$s[1] - pe$s[4]` puntos porcentuales entre el primer y el último período de la @tbl-bip, de `r pe$s[1]`% a `r pe$s[4]`%. Las obras nuevas bajan de `r round(pe$N[1]/pe$a[1])` a `r round(pe$N[4]/pe$a[4])` por año, mientras los mejoramientos suben de `r round(pe$R[1]/pe$a[1])` a `r round(pe$R[4]/pe$a[4])`. Con todas las obras municipales la caída es menor, de `r pt$s[1]`% a `r pt$s[4]`%. Es decir, cada vez pesan más las intervenciones en espacios que ya existen.
 
-# Diseño empírico
+Esto no quiere decir que se mantenga más. Dado que un mejoramiento también se puede inaugurar, el desplazamiento desde obras nuevas hacia mejoramientos puede darse junto con una política orientada a la visibilidad electoral y con poca inversión en mantención rutinaria. Desde la perspectiva de la arquitectura y la gestión urbana, incluso podría haber ciclos de deterioro y reinauguración de una misma infraestructura. Los datos no permiten comprobarlo, porque no siguen a cada plaza en el tiempo.
 
-**Mantención (H1).** El contraste principal compara las comunas cuyo alcalde quedó en su último mandato en 2021–2024 ($G_c = 1$) con el resto, antes y después:
+La caída también puede deberse a cambios en los programas de financiamiento, en la forma de nombrar los proyectos o en la cobertura del registro, que aumenta con fuerza en 2011 (@fig-bip). Como ocurre en todo el país, una comparación simple entre antes y después confundiría esta tendencia con el efecto de la ley. Por eso las estimaciones comparan comunas entre sí dentro de cada año.
+
+![Obras municipales de espacio público por año presupuestario de primera postulación. Las líneas discontinuas marcan elecciones municipales. Datos descriptivos, sin controles.](../figs/fig2_bip_ep_tipos.png){#fig-bip width="92%"}
+
+# Estrategia empírica {#sec-diseno}
+
+Se comparan dos grupos de comunas, las 69 cuyo alcalde no pudo repostular en 2024 ($G_c = 1$) y las otras 276 ($G_c = 0$). Para cada grupo se mide cuánto cambiaron las decisiones entre 2017–2020 y 2022–2024 ($\text{Post}_t = 1$). Si el límite a la reelección importa, el cambio debería ser distinto en el primer grupo. Este diseño se conoce como *diferencias en diferencias*:
 $$
-y_{ct} = \beta\, (G_c \times \text{Post}_t) + \mathbf{x}_{ct}'\boldsymbol{\phi} + \mu_c + \tau_t + \varepsilon_{ct},
+y_{ct} = \beta\,(G_c \times \text{Post}_t) + \mu_c + \tau_t + \varepsilon_{ct} .
+$$ {#eq-dd}
+El efecto fijo $\mu_c$ descuenta lo que es propio de cada comuna y no cambia en el tiempo. El efecto $\tau_t$ descuenta lo que afecta a todas las comunas en un año, como la inflación o la pandemia. El coeficiente $\beta$ recoge la diferencia que queda. Se excluye 2021, año de cambio de mando, y los errores estándar se agrupan por comuna.
+
+En las 69 comunas del primer grupo gobernó el mismo alcalde en ambos períodos, lo que ayuda a la comparación, porque la persona es la misma y lo que cambia es su posibilidad de repostular.
+
+Para H1 hay que considerar que SINIM solo registra la mantención contratada. Entre 94 y 128 comunas por año reportan cero porque la hacen con personal propio. Por eso se estiman dos resultados. El primero es si la comuna contrata o no, con todas las comunas. El segundo es el gasto por m² (en logaritmo), con las 138 que contratan todos los años, 30 de ellas con alcalde impedido.
+
+Para H2 se cuenta el número de obras con una regresión de Poisson, apropiada para conteos con muchos ceros, y los mismos efectos fijos.
+
+Para H3, cada comuna y año aporta dos filas, una por tipo de obra $j$:
 $$
-donde $y_{ct}$ es la mantención por m², $\text{Post}_t$ indica los años 2022–2024 y $\mu_c$, $\tau_t$ son efectos fijos de comuna y año. Los mismos alcaldes estaban en 2017–2020 en un período en que podían repostular, lo que permite comparar a la misma persona con y sin horizonte electoral. Se estimará además la versión por año (estudio de eventos) para revisar tendencias previas.
+E[n_{cjt}] = \exp\big(\beta_3\,(G_c \times \text{Post}_t \times \text{Nueva}_j) + \lambda\,(G_c \times \text{Nueva}_j) + \mu_{ct} + \tau_{jt}\big) .
+$$ {#eq-composicion}
+El efecto $\mu_{ct}$ descuenta cuánto postula cada comuna cada año, y $\tau_{jt}$ descuenta la caída nacional de la obra nueva. Así, $\beta_3$ mide si los impedidos cambian la mezcla de obras, sin importar cuántas postulen. La especificación se deriva del modelo, ya que según la @eq-logit $\beta_3 = (D^0 - D^1)/\sigma$. Un valor positivo es compatible con que predomine la cuenta al sucesor (H3b), y uno negativo, con que predomine el motivo electoral (H3a).
 
-**Obras inaugurables (H2).** Postulaciones por comuna y año en función de los años que faltan para la elección, interactuados con $G_c$, mediante una regresión de Poisson con efectos fijos. Se estima por separado para obra nueva, mejoramiento y conservación.
+Para H4 se estima si, dentro de cada comuna, el gasto en mantención por m² se asocia con el número de obras decididas ese año, y si esa asociación cambia cuando el alcalde queda impedido. Se usan las mismas 138 comunas del gasto por m²:
 
-**Obra nueva frente a mejoramiento (H3).** Con una fila por comuna, año y tipo de obra inaugurable,
 $$
-n_{cjt} = \exp\big(\beta_3\, (G_c \times \text{Post}_t \times \text{Nueva}_j) + \mu_{cj} + \tau_{jt} + \dots\big)\,\eta_{cjt},
-$$
-donde $\beta_3$ mide si los impedidos desplazan su cartera hacia obras nuevas. Los efectos fijos por tipo y año absorben la tendencia común de la @tbl-bip.
+\begin{aligned}
+y_{ct} ={}& \beta_4\,(G_c \times \text{Post}_t \times x_{ct}) + \rho_0\,x_{ct} + \rho_1\,(G_c \times x_{ct}) + \rho_2\,(\text{Post}_t \times x_{ct}) \\
+&+ \beta\,(G_c \times \text{Post}_t) + \mu_c + \tau_t + \varepsilon_{ct} ,
+\end{aligned}
+$$ {#eq-comp}
 
-**Cuenta al sucesor y mantención atrasada (H4).** Gasto en mantención del período siguiente en función de las obras nuevas del período anterior, interactuadas con el cambio de alcalde y con $G_c$; y conservaciones postuladas en función de la mantención del período anterior.
+donde $y_{ct}$ es el logaritmo del gasto por m² y $x_{ct} = \log(1 + \text{obras}_{ct})$, con las obras nuevas y los mejoramientos decididos ese año. En 2022–2024, la asociación es $\rho_0 + \rho_2$ entre quienes pueden repostular y $\rho_0 + \rho_1 + \rho_2 + \beta_4$ entre los impedidos. El coeficiente $\beta_4$ mide cuánto cambió la asociación entre los impedidos respecto del cambio en el resto, y H4 predice que es negativo.
 
-**Controles y errores.** Población, ruralidad, ingresos propios, Fondo Común Municipal, financiamiento externo y afinidad política con el gobernador regional. Errores estándar agrupados por comuna.
+Los coeficientes están en escala logarítmica, de modo que uno de 0,10 equivale a cerca de 10% más. El intervalo de confianza de 95% muestra los valores compatibles con los datos. Si incluye el cero, no se puede afirmar que haya un efecto. Tampoco se puede concluir que los incentivos no cambiaron, porque lo que se observa son decisiones.
 
-**Amenazas.** Los alcaldes con tres períodos seguidos son, por construcción, alcaldes que ganan [@ferrazfinan2011]. El grupo de comparación más cercano son los alcaldes con dos períodos seguidos (electos en 2016 y 2021), que tienen experiencia parecida pero podían repostular. La pandemia coincide con la entrada en vigencia del límite y afecta a todas las comunas; los efectos fijos de año la absorben solo si su efecto es común.
+El diseño tiene cuatro debilidades:
 
-# Resultados
+- Los grupos no son iguales. Quien gana tres veces seguidas es un político exitoso [@ferrazfinan2011]. Por eso el análisis se repite comparando solo con alcaldes en su segundo período, que también habían sido reelectos pero podían repostular. Aun así, el efecto del último mandato no se puede separar del todo de la experiencia de un tercer período.
+- En varias comunas del grupo de comparación asumió un alcalde nuevo en 2021, mientras que en las 69 siguió el mismo.
+- Los grupos podrían venir con tendencias distintas desde antes. Para revisarlo se estiman las diferencias año a año.
+- Algunos alcaldes del grupo de comparación quedaron impedidos en 2021 y lo supieron en julio de 2020. No es posible identificarlos, porque los resultados de 2008 no están disponibles en línea. Como la ley no existía antes de esa fecha, el análisis se repite sin 2020.
 
-Pendiente: se completará con las estimaciones una vez unida la base.
+\Needspace{20\baselineskip}
 
-# Decisiones abiertas
+# Resultados {#sec-resultados}
 
-1. **Votantes estratégicos.** ¿Basta con $\theta$ como forma reducida, o conviene derivar la regla de voto como en el capítulo 4?
-2. **Visibilidad de la obra nueva y del mejoramiento.** La @prp-composicion supone que se ven igual. Si la obra nueva se ve más, hay que medirlo (por ejemplo, con cobertura de prensa de inauguraciones).
-3. **Validar la clasificación del BIP.** Revisar a mano la muestra de 200 obras (`datos/bip_ep_muestra_revision.csv`).
-4. **Disposición transitoria de la Ley 21.238.** Confirmar el cómputo de períodos y si hubo alcaldes impedidos en 2021.
-5. **Datos de 2008.** Solicitud por Ley de Transparencia al Servel.
-6. **Literatura chilena.** Revisar @corvalan2018 sobre ciclos políticos en el gasto municipal chileno, y la evidencia de @drazeneslava2010 y @rogoff1990 sobre gasto visible antes de las elecciones.
+## H1: mantención
+
+```{r}
+#| label: tbl-h1
+#| tbl-colwidths: [40, 14, 12, 16, 9, 9]
+#| tbl-cap: "Efecto de no poder repostular sobre la mantención (coeficiente de Impedido × 2022–2024)."
+h1 |> transmute(
+  Resultado = c("Contrata mantención (0/1)", "Gasto por m² (log)", "Gasto por m², con controles",
+                "Gasto por m², frente a alcaldes en 2.º período"),
+  Coeficiente = num(coef), `Error est.` = num(ee), `IC 95%` = ic(coef, ee), `Valor p` = num(p), Obs. = n) |>
+  kable(align = "lrrrrr")
+```
+
+Errores agrupados por comuna. Efectos fijos de comuna y año. La primera fila y las dos últimas controlan por población e ingresos municipales (en logaritmo).
+
+El modelo predice un signo negativo. La probabilidad de contratar mantención casi no cambia (`r num(h1$coef[1], 3)`). Entre las comunas que siempre contratan, el gasto por m² aumenta `r num(100 * (exp(h1$coef[2]) - 1), 0)`% más donde el alcalde está impedido, al revés de lo esperado. La diferencia no es estadísticamente significativa, con un intervalo que va de `r pct(h1$coef[2] - 1.96 * h1$ee[2])` a `r pct(h1$coef[2] + 1.96 * h1$ee[2])`.
+
+![Mantención por m²: diferencia entre comunas con alcalde impedido y el resto, por año, respecto de 2020. Las barras son intervalos de confianza de 95%. Solo comunas que contratan mantención todos los años de 2013 a 2024.](../figs/fig3_h1_eventos.png){#fig-h1 width="88%"}
+
+Antes de 2020, las diferencias entre ambos grupos no son conjuntamente distintas de cero (p = 0,42; @fig-h1). No se observan tendencias previas distintas, aunque los intervalos son amplios.
+
+\Needspace{20\baselineskip}
+
+## H2 y H3: cuántas obras y de qué tipo
+
+```{r}
+#| label: tbl-h3
+#| tbl-colwidths: [30, 11, 17, 7, 11, 17, 7]
+#| tbl-cap: "Efecto de no poder repostular sobre las obras postuladas."
+orden <- c("H2 inaugurables", "H2 obras nuevas", "H2 mejoramientos", "H3 composición", "H3 vs. 2.º período")
+nom <- c("H2. Total de obras inaugurables", "H2. Obras nuevas", "H2. Mejoramientos",
+         "H3. Inclinación por obra nueva", "H3. Ídem, frente a alcaldes en 2.º período")
+a <- T_(ep, orden) |> slice(match(orden, modelo)); b <- T_(todas, orden) |> slice(match(orden, modelo))
+data.frame(nom, num(a$coef), ic(a$coef, a$ee), num(a$p), num(b$coef), ic(b$coef, b$ee), num(b$p)) |>
+  kable(col.names = c("", "Espacio público", "IC 95%", "p", "Todas las obras", "IC 95%", "p"), align = "lrrrrrr")
+```
+
+Regresiones de Poisson, errores agrupados por comuna. H2: coeficiente de Impedido × 2022–2024, con efectos fijos de comuna y año. H3: coeficiente $\beta_3$ de la @eq-composicion.
+
+```{r}
+t2 <- T_(todas, "H2 inaugurables"); t3 <- T_(todas, "H3 composición"); e3 <- T_(ep, "H3 composición")
+pv <- function(m, r) num(unique(ev$p_previas[ev$muestra == m & ev$resultado == r]))
+```
+
+Con todas las obras, los impedidos postulan `r num(100 * (1 - exp(t2$coef)), 0)`% menos obras inaugurables que lo esperado, con un intervalo de `r pct(t2$coef - 1.96 * t2$ee)` a `r pct(t2$coef + 1.96 * t2$ee)`. La diferencia se concentra en las obras nuevas, porque los mejoramientos casi no cambian. Ninguno de estos coeficientes es significativo.
+
+En la composición (H3), el coeficiente también es negativo y no significativo en ambas muestras. Con todas las obras, el intervalo descarta que la razón entre obras nuevas y mejoramientos haya aumentado más de `r num(100 * (exp(t3$coef + 1.96 * t3$ee) - 1), 0)`%. En espacio público la estimación es menos precisa y ese límite sube a `r num(100 * (exp(e3$coef + 1.96 * e3$ee) - 1), 0)`%.
+
+![Obras postuladas: diferencia entre comunas con alcalde impedido y el resto, por año de decisión, respecto de 2020. Todas las obras municipales. Las barras son intervalos de confianza de 95%.](../figs/fig4_eventos_obras.png){#fig-eventos width="95%"}
+
+La @fig-eventos muestra las diferencias año a año con todas las obras. Las anteriores a 2020 no son conjuntamente significativas, ni en cantidad (p = `r pv("Todas las obras", "Cantidad de obras inaugurables")`) ni en composición (p = `r pv("Todas las obras", "Proporción de obra nueva")`). En espacio público tampoco se observan diferencias previas en la composición (p = `r pv("Espacio público", "Proporción de obra nueva")`). En la cantidad, en cambio, el resultado queda en el límite de la significancia (p = `r pv("Espacio público", "Cantidad de obras inaugurables")`), por lo que la estimación de H2 para esa muestra es menos confiable.
+
+Los resultados de H1, H2 y H3 mantienen su signo y siguen sin ser significativos al excluir 2020 o los vehículos y equipos. En H1 ocurre lo mismo al acotar los valores extremos (Apéndice B).
+
+## H4: relación entre inaugurar y mantener
+
+```{r}
+#| label: datos-ext
+comp <- leer("complementariedad.csv")
+cc <- function(mu, q) filter(comp, muestra == mu, que == q)
+cr <- "Cambio relativo de los impedidos"
+```
+
+\Needspace{12\baselineskip}
+
+```{r}
+#| label: tbl-comp
+#| tbl-colwidths: [36, 11, 16, 6, 10, 16, 6]
+#| tbl-cap: "Asociación entre las obras decididas y el gasto en mantención por m²."
+qs <- c("Puede repostular, 2022-2024", "Impedido, 2022-2024", cr)
+a <- filter(comp, muestra == ep) |> slice(match(qs, que)); b <- filter(comp, muestra == "Todas las obras") |> slice(match(qs, que))
+data.frame(c("Alcaldes que pueden repostular, 2022–2024", "Alcaldes impedidos, 2022–2024", "Cambio relativo de los impedidos"),
+           num(a$coef), ic(a$coef, a$ee), num(a$p), num(b$coef), ic(b$coef, b$ee), num(b$p)) |>
+  kable(col.names = c("", "Espacio público", "IC 95%", "p", "Todas las obras", "IC 95%", "p"), align = "lrrrrrr")
+```
+
+Efectos fijos de comuna y año, errores agrupados por comuna. Las dos primeras filas son la asociación de cada grupo en 2022–2024. La última es $\beta_4$ de la @eq-comp, que contrasta H4. No equivale a restar las dos primeras, porque también descuenta la diferencia que ya existía en 2017–2020.
+
+En espacio público, la asociación es prácticamente nula entre quienes pueden repostular y negativa entre los impedidos. El cambio relativo tiene el signo que predice el modelo (p = `r num(cc(ep, cr)$p, 3)`). Si se reasigna al azar qué comunas están impedidas, el valor p sube a `r num(cc(ep, cr)$p_perm, 3)`. Con todas las obras el signo se mantiene, pero el coeficiente es menor y no es significativo (p = `r num(cc("Todas las obras", cr)$p)`).
+
+La evidencia a favor de H4 es frágil. Se apoya en 30 comunas con alcalde impedido, surge de una entre nueve pruebas adicionales (las otras están en el Apéndice B) y describe una asociación entre decisiones que se toman juntas. Además, la asociación cercana a cero entre quienes pueden repostular no permite afirmar que en su caso inaugurar y mantener se refuercen.
+
+## Discusión {#sec-discusion}
+
+Los resultados no entregan un respaldo claro a las predicciones del modelo. La hipótesis con una dirección más definida es la de mantención, pero la probabilidad de contratar estos servicios no baja y, entre las comunas que los contratan de manera continua, el gasto estimado por metro cuadrado tiene el signo contrario al esperado. Ese aumento no es estadísticamente significativo, aunque el intervalo de confianza de la especificación principal permite descartar reducciones de más de un 7%, aproximadamente. Al restringir la comparación a alcaldes de segundo período, la conclusión pierde precisión.
+
+Cómo leer este resultado depende de qué tan bien el gasto contratado refleja la decisión de mantener. Los contratos pueden durar varios años y dejarle a un alcalde poco margen para cambiar el gasto en su último mandato. El indicador tampoco recoge directamente el trabajo hecho con personal municipal ni la calidad de la mantención. Puede ser, entonces, que los alcaldes sí respondan a los incentivos políticos, pero en dimensiones que estos datos no permiten ver.
+
+En las obras, las estimaciones puntuales muestran menos postulaciones entre los alcaldes impedidos, sobre todo de obras nuevas, y una composición que se mueve hacia los mejoramientos. Esto calza mejor con la pérdida del motivo electoral que con un predominio del incentivo a trasladar costos al sucesor. Aun así, los intervalos de confianza admiten efectos en ambas direcciones, especialmente en la muestra de espacio público. Tampoco es posible saber si los mecanismos son débiles o si operan en sentidos contrarios y se compensan.
+
+Las estimaciones puntuales sobre inversión van en la misma dirección que los resultados de @veigaveiga2019 para Portugal, donde los municipios con alcaldes impedidos de repostular tienen menores gastos de capital. Los autores muestran, eso sí, que la diferencia se concentra en el año electoral y se debe principalmente a que invierten más quienes pueden volver a competir. Al comparar con el caso chileno hay que considerar que aquí se observan postulaciones de proyectos, que pueden anteceder en varios años a la ejecución del gasto y a la inauguración de las obras. Ese desfase podría explicar en parte por qué los resultados son menos claros.
+
+Un resultado exploratorio sugiere que poder repostular podría influir en cómo se relacionan la inversión y la mantención. Por separado, ninguna de las dos muestra diferencias claras de nivel. Lo que cambia es la asociación entre ambas: entre los alcaldes impedidos, la relación entre las postulaciones de espacio público y el gasto en mantención se vuelve relativamente más negativa. Esto va en la dirección que anticipa el modelo, pero no es evidencia concluyente, porque el resultado es sensible al procedimiento de inferencia, no es significativo con todas las obras municipales y proviene de una entre varias pruebas.
+
+Las pruebas de seguridad electoral (Apéndice B) no muestran un patrón consistente. Los resultados de mantención tienen los signos que anticipa el modelo, pero los de cantidad y composición de las obras tienen los contrarios. En conjunto, respaldan poco la heterogeneidad prevista.
+
+La prueba tiene además una dificultad de interpretación, porque la seguridad electoral también puede influir en los recursos externos disponibles. @corvalan2018 encuentran que, en los años de elecciones municipales, el gobierno central chileno favorece con transferencias a los alcaldes políticamente afines, sobre todo a los que ganaron por un margen estrecho. Aunque ese estudio analiza transferencias y no postulaciones, los municipios podrían anticipar esta mayor disponibilidad de recursos al preparar sus proyectos. En ese caso, la relación entre seguridad electoral y postulaciones reflejaría tanto los incentivos del alcalde como los del gobierno central, y esta prueba no permite separarlos.
+
+Queda abierta una explicación ligada al financiamiento municipal. Los municipios pueden conseguir recursos externos para construir o renovar espacios públicos, pero deben financiar localmente su mantención. Eso puede generar incentivos comunes a todos los alcaldes, puedan o no repostular. Los resultados son compatibles con esta explicación, aunque el diseño no permite identificar directamente cuánto pesa frente a los incentivos electorales.
+
+# Limitaciones {#sec-limitaciones}
+
+La principal limitación es la medida de mantención, porque solo se observa la que se contrata. Los contratos suelen durar varios años, y el gasto de 2022–2024 puede reflejar decisiones anteriores. Además, el gasto por m² se estima en comunas que contratan todos los años, que no representan a las que mantienen con personal propio.
+
+La muestra también es pequeña para detectar efectos moderados. Hay 69 comunas con alcalde impedido, y solo 30 en la estimación del gasto por m². Con ese tamaño, un efecto moderado podría existir y no detectarse.
+
+Las obras se clasifican de forma automática, según la primera palabra del nombre del proyecto, y esa clasificación no se ha validado a mano. Tampoco se conoce el costo de mantención que deja cada una, que el modelo supone mayor en la obra nueva. El BIP, por su parte, no incluye todas las obras con fondos propios ni gran parte de los programas de la SUBDERE.
+
+Por último, no se observa la coalición de cada alcalde. Si los impedidos cuidan a un sucesor de su sector, las diferencias serían menores que las que predice el modelo. Tampoco se controla la afinidad política con el gobierno central, que según @corvalan2018 influye en las transferencias que reciben los municipios.
+
+# Conclusión {#sec-conclusion}
+
+Poder reelegirse cambia los incentivos de los alcaldes para construir y mantener espacios públicos. Según el modelo, un horizonte político más corto reduce el incentivo a mantener, porque los beneficios llegan después, pero su efecto sobre la construcción es ambiguo. Un alcalde impedido de repostular pierde el beneficio electoral de inaugurar y, al mismo tiempo, deja de asumir personalmente parte de las obligaciones futuras de una obra nueva. Cuál de las dos fuerzas pesa más depende de la visibilidad electoral de los proyectos y de lo que cuesten después.
+
+En las comunas chilenas estudiadas no se detectaron cambios estadísticamente significativos asociados a la imposibilidad de repostular, ni en el gasto contratado de mantención ni en la cantidad o composición de las postulaciones. Con esta evidencia no se puede establecer qué mecanismo predomina, ni explicar por sí sola el eventual desequilibrio entre inversión y mantención. Para avanzar habría que seguir proyectos individuales desde su formulación hasta su operación, con datos sobre sus fuentes de financiamiento, fechas de inauguración, características de diseño y costos efectivos de mantención. Así se podría estudiar hasta qué punto las decisiones políticas de hoy condicionan la capacidad futura de los municipios para conservar su infraestructura.
+
+# Reproducibilidad {#sec-reproducir .unnumbered}
+
+Todo el trabajo se hizo en R. Desde la carpeta `proyects/felipe/`, el siguiente comando rehace el panel, las estimaciones y las figuras a partir de los datos incluidos en el repositorio:
+
+```
+Rscript scripts/00_reproducir.R
+quarto render informe/informe.qmd
+```
+
+Las fuentes originales del BIP (330 MB) y del Servel (140 MB) no están en el repositorio por su tamaño. El archivo `README.md` indica de dónde descargarlas y qué hace cada script.
+
+\newpage
 
 # Referencias {.unnumbered}
 
+\begingroup\small
+
 ::: {#refs}
 :::
+
+\endgroup
+
+\newpage
+
+# Apéndice A. Demostraciones {.unnumbered}
+
+Se escribe $P_j = \pi + \theta_j$. Los empates se resuelven a favor de mantener.
+
+**@prp-mantencion.** Para cualquier $j$,
+$$
+U^e(j,1) - U^e(j,0) = -c + e\,\delta P_j h + \alpha(\beta H - c) .
+$$
+Esta diferencia es no negativa si y solo si $c(1+\alpha) \le \alpha\beta H + e\,\delta P_j h$, lo que da los umbrales. El orden se sigue de $\delta P_\varnothing h > 0$ y $0 < \theta_R \le \theta_N$. Si el impedido mantiene, $c \le \bar c^{\,0} < \bar c^{\,1}_j$ para todo $j$, así que el que puede repostular mantiene cualquiera sea la obra que elija. $\square$
+
+**@prp-construccion.** Dado $m$, la ganancia de inaugurar $j$ en vez de nada es
+$$
+U^e(j,m) - U^e(\varnothing,m) = (v+\alpha)B_j - \alpha\beta\gamma_j + e\,\delta\big[P_j(V + mh - \gamma_j) - \pi(V + mh)\big] .
+$$
+Los dos primeros términos no dependen de $e$. Como $P_j - \pi = \theta_j$, el corchete es $\theta_j(V + mh) - P_j\gamma_j$. $\square$
+
+**@prp-composicion y @prp-visibilidad.** Dado $m$, al restar la expresión anterior para $R$ de la de $N$,
+$$
+D^1 - D^0 = \delta\big[(\theta_N - \theta_R)(V + mh) - P_N\gamma_N + P_R\gamma_R\big] .
+$$
+Si $\theta_N = \theta_R$, queda $-\delta(\pi+\theta)(\gamma_N - \gamma_R) < 0$. Si $\theta_N > \theta_R$, la expresión es positiva si y solo si $V + mh > (P_N\gamma_N - P_R\gamma_R)/(\theta_N - \theta_R)$. Se obtiene $\hat V$ al escribir $P_N\gamma_N - P_R\gamma_R = P_N(\gamma_N - \gamma_R) + (\theta_N - \theta_R)\gamma_R$. $\square$
+
+**@prp-complemento.** Con el costo $\kappa$, la ganancia de mantener dado $j \ne \varnothing$ es $-c + e\,\delta P_j h + \alpha(\beta H - c) - \kappa$, de modo que el costo máximo aceptable es $(\alpha\beta H + e\,\delta P_j h - \kappa)/(1+\alpha)$. Sin obra es $(\alpha\beta H + e\,\delta\pi h)/(1+\alpha)$. La diferencia es la expresión del enunciado. Entre quien puede repostular y el impedido, esa diferencia varía en $\delta\theta_j h/(1+\alpha) > 0$ para todo $\kappa$. Con $\kappa > 0$, la @prp-mantencion requiere además $\kappa \le \delta(\pi + \theta_j)h$ para la obra que se elija. $\square$
+
+**@eq-logit.** Si la utilidad de cada opción $j$ en una oportunidad de proyecto es $U^e(j, m) + \sigma\varepsilon_j$, con $\varepsilon_j$ independientes de valor extremo tipo I, la probabilidad de elegir $j$ es proporcional a $\exp(U^e(j,m)/\sigma)$. El cociente entre $N$ y $R$ es $\exp(D^e/\sigma)$, sin importar el atractivo de no hacer nada. $\square$
+
+**Seguridad electoral.** Entre los alcaldes que pueden repostular, el modelo predice además que, a mayor seguridad electoral $\pi$:
+
+(a) dado $j$, mayor es el umbral de mantención: $\partial \bar c^{\,1}_j / \partial \pi = \delta h/(1+\alpha) > 0$;
+(b) dado $m$, menor es el incentivo adicional a inaugurar: $\partial T_j / \partial \pi = -\delta\gamma_j \le 0$;
+(c) dado $m$, menor es la inclinación por la obra nueva: $\partial D^1/\partial\pi = -\delta(\gamma_N - \gamma_R) < 0$.
+
+Un alcalde seguro de ganar probablemente recibirá los frutos de mantener y también pagará la cuenta de construir. Los pagos del impedido no contienen $\pi$, así que su conducta no depende de ella. $\square$
+
+**Cuando $m$ también se ajusta.** La @prp-construccion, la @prp-visibilidad y los resultados (b) y (c) de seguridad electoral toman $m$ como dado. Si el alcalde elige la mejor mantención para cada obra, la ganancia de mantener es $g(P) = \max\{0,\ \delta P h + \alpha(\beta H - c) - c\}$, que crece con $P$ a una tasa de a lo más $\delta h$. Entonces:
+
+- La diferencia de la @prp-construccion pasa a ser $\delta[\theta_j V - P_j\gamma_j] + S_j$, con $S_j = g(P_j) - g(\pi) \in [0, \delta\theta_j h]$. El término $S_j$ es la complementariedad de la @prp-complemento con $\kappa = 0$. El motivo electoral domina con seguridad si $\theta_j V > P_j\gamma_j$, y la cuenta al sucesor, si $\theta_j(V + h) < P_j\gamma_j$.
+- La @prp-composicion se mantiene exacta, porque con igual visibilidad $S_N = S_R$.
+- En la @prp-visibilidad, el que puede repostular se inclina más por la obra nueva si $V > \hat V$, y el impedido, si $V + h < \hat V$. Entre ambos casos, el resultado depende de $m$.
+- Los resultados (b) y (c) de seguridad electoral se mantienen si la mantención que deja la obra pesa más que el crédito de mantener: $\gamma_j \ge h$ y $\gamma_N - \gamma_R \ge h$, respectivamente.
+
+El script `11_modelo_verificacion.R` comprueba las cinco proposiciones y las cotas de $S_j$ en 5.000 combinaciones de parámetros al azar.
+
+\newpage
+
+# Apéndice B. Robustez {.unnumbered}
+
+\Needspace{16\baselineskip}
+
+```{r}
+#| label: tbl-robustez
+#| tbl-cap: "Resultados principales con otras especificaciones."
+q <- function(mu, cual) filter(ext, muestra == mu, prueba == cual)[, c("coef", "ee", "p", "n")]
+bind_rows(rob[1:5, c("coef", "ee", "p", "n")], q("Todas las obras", "Cantidad, sin 2020"), q("Espacio público", "Cantidad, sin 2020"),
+          q("Todas las obras", "Composición, sin 2020"), q("Espacio público", "Composición, sin 2020"),
+          q("Sin vehículos", "Cantidad"), q("Sin vehículos", "Composición")) |>
+  mutate(Especificación = c("H1. Principal: gasto por m²", "H1. Solo gasto", "H1. Solo superficie (m²)",
+                            "H1. Extremos acotados al 5% y 95%", "H1. Sin 2020", "H2. Sin 2020, todas las obras",
+                            "H2. Sin 2020, espacio público", "H3. Sin 2020, todas las obras", "H3. Sin 2020, espacio público",
+                            "H2. Sin vehículos ni equipos, todas las obras", "H3. Sin vehículos ni equipos, todas las obras")) |>
+  transmute(Especificación, Coeficiente = num(coef), `IC 95%` = ic(coef, ee), p = num(p), Obs. = n) |>
+  kable(align = "lrrrr")
+```
+
+Como el gasto por m² es un cociente, su aumento puede venir del gasto o de la superficie. La segunda y la tercera fila lo separan. En logaritmos, el coeficiente del gasto por m² es el del gasto menos el de la superficie: `r num(rob$coef[2], 3)` − (`r num(rob$coef[3], 3)`) = `r num(rob$coef[1], 3)`.
+
+## Seguridad electoral y otras pruebas {.unnumbered}
+
+```{r}
+#| label: datos-otras
+x <- filter(ext, muestra == "Todas las obras")
+g <- function(cual) filter(x, prueba == cual)[, c("coef", "ee", "p")]
+rb <- function(cual) filter(rob, prueba == cual)[, c("coef", "ee", "p")]
+s <- bind_rows(rb("Margen, solo quienes pueden repostular"), rb("Interacción con margen"),
+               g("Cantidad × margen"), g("Composición × margen"), g("Cantidad × lpob"), g("Diferencia de calendario"),
+               filter(ext, prueba == "Placebo: estudios")[, c("coef", "ee", "p")])
+signo <- c(1, -1, 1, 1, 1, -1, 0)
+stopifnot(all((sign(s$coef) == signo)[1:6] == c(TRUE, TRUE, FALSE, FALSE, TRUE, FALSE)))
+```
+
+La seguridad electoral se mide con el margen de victoria de 2021. Según el modelo, entre los alcaldes que pueden repostular, los de mayor margen deberían mantener más y tener menos incentivos para inaugurar, sobre todo obras nuevas. Entre los impedidos, el margen no debería influir. La predicción sobre las obras requiere que la mantención que dejan pese más que el crédito por mantener ($\gamma_j \ge h$ y $\gamma_N - \gamma_R \ge h$).
+
+\Needspace{15\baselineskip}
+
+```{r}
+#| label: tbl-ext
+#| tbl-cap: "Otras predicciones del modelo. Las pruebas sobre obras usan todas las obras municipales."
+#| tbl-colwidths: [50, 10, 14, 18, 8]
+data.frame(c("Mantención: margen, entre quienes pueden repostular", "Mantención: impedido × margen",
+             "Cantidad de obras: impedido × margen", "Obra nueva: impedido × margen",
+             "Visibilidad. Cantidad: impedido × población", "Calendario. Decisiones 2022–2023 menos 2024",
+             "Placebo. Estudios y diagnósticos"),
+           c("+", "\u2212", "+", "+", "+", "\u2212", "0"), num(s$coef), ic(s$coef, s$ee), num(s$p)) |>
+  kable(col.names = c("Prueba", "Signo predicho", "Coeficiente", "IC 95%", "p"), align = "lcrrr")
+```
+
+El margen y la población (en logaritmo) están estandarizados, de modo que los coeficientes corresponden a una desviación estándar.
+
+Los dos coeficientes de mantención tienen el signo predicho y los dos de obras, el contrario. Ninguno es significativo al 5%.
+
+Las otras tres pruebas tampoco lo son. La de visibilidad usa la población, porque en una comuna chica una misma obra la ve una fracción mayor de los votantes, y tiene el signo predicho. La de calendario parte de que una obra decidida en el año de la elección no alcanza a inaugurarse antes de votar y pierde el motivo electoral. Su signo es el contrario al predicho. La última usa estudios y diagnósticos, que no se inauguran ni dejan mantención, por lo que no debería haber diferencia. Con solo 214 casos, su intervalo es demasiado amplio para sacar conclusiones.
+
+Sumadas a las dos de H4, son nueve pruebas adicionales. Con ese número es esperable que alguna se acerque a la significancia por azar.
+
+# Apéndice C. Declaración de uso de inteligencia artificial {.unnumbered}
+
+En este trabajo usé Claude, un modelo de inteligencia artificial de Anthropic (versiones Opus 5.5 y 5.6), a través del programa Claude Code. Lo usé en las siguientes tareas:
+
+- **Datos y análisis.** Escribió y ejecutó el código en R con que se procesaron los datos, se hicieron las estimaciones y se prepararon las tablas y figuras.
+- **Modelo.** Ayudó a formular la extensión del modelo de @dalborossi2011 e hizo las derivaciones y demostraciones. También escribió el script que las comprueba numéricamente.
+- **Literatura.** Ayudó a buscar estudios previos y a resumirlos.
+- **Redacción.** Redactó, a partir de mis indicaciones, los borradores del resto del informe, es decir, todo salvo los textos que indico más abajo. También revisó el estilo de todo el informe y redactó esta declaración.
+
+El tema y la pregunta de investigación surgen de mi interés por los espacios públicos. Yo escribí la interpretación del modelo, la discusión y la conclusión, con ajustes menores sugeridos por la herramienta en la discusión. También decidí qué hipótesis conservar y pedí correcciones a las versiones anteriores. La responsabilidad por el contenido del trabajo, incluidos sus posibles errores, es mía.
+

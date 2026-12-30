@@ -1,0 +1,28 @@
+\usepackage{graphicx}
+\usepackage{needspace}
+\renewcommand{\maketitle}{%
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\includegraphics[width=6.2cm]{img/logo_udd.png}\par
+\vspace{0.6cm}
+{\normalsize Doctorado en Ciencias de la Complejidad Social\par}
+\vspace{5cm}
+{\LARGE\bfseries ¿Inaugurar o mantener?\par}
+\vspace{0.5cm}
+{\large Incentivos electorales, reelección y espacios\\públicos municipales en Chile\par}
+\vspace{1.6cm}
+{\large Felipe Arenas Bahamondes\par}
+\vfill
+\begin{tabular}{rl}
+Curso & Economía Política Formal \\
+Profesor & Jorge Fábrega \\
+Ayudante & Aníbal Olivera Morales \\
+\end{tabular}\par
+\vspace{1.2cm}
+{Santiago, diciembre de 2026\par}
+\end{titlepage}
+\setcounter{page}{1}}
+% El índice va solo en su página, después del resumen.
+\let\indiceoriginal\tableofcontents
+\renewcommand{\tableofcontents}{\clearpage\indiceoriginal\clearpage}

@@ -13,6 +13,9 @@ format:
     geometry: margin=2.5cm
     fontsize: 11pt
     toc: true
+    toc-depth: 1
+    fig-pos: "H"
+    include-in-header: img/portada.tex
     colorlinks: true
     crossref:
       prp-title: Proposición

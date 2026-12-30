@@ -24,8 +24,10 @@
 #      - bip_ep_muestra_revision.csv: 200 obras al azar para revisar a mano la clasificación.
 #      - bip_todas_panel_comuna_anio.csv: lo mismo que el panel anterior, pero con todas las obras municipales
 #        (no solo espacio público), para pruebas de robustez.
+#      - bip_robustez_panel_comuna_anio.csv: obras sin vehículos ni equipos, y número de estudios.
 
-suppressMessages({library(dplyr); library(readr); library(stringi); library(tidyr)})
+# bit64: los montos del .rdata son enteros de 64 bits; sin este paquete as.numeric() los lee mal.
+suppressMessages({library(bit64); library(dplyr); library(readr); library(stringi); library(tidyr)})
 
 args   <- commandArgs(TRUE)
 entrada <- if (length(args) >= 1) args[1] else "cache/bip_historico/inversiones_202610.rdata"
@@ -81,6 +83,10 @@ d$tipo <- case_when(
   d$proceso %in% c("CONSERVACION", "MANTENCION", "MANTENIMIENTO", "REPARACION") ~ "conservacion",
   TRUE ~ "otro")
 d$anio <- as.integer(d$EBI_ANO_POSTULA)
+# Marcas para la robustez: la reposición de vehículos y equipos no es una obra, y solo una parte de "otro" son
+# estudios (la mayoría son adquisiciones, que pueden ser visibles, como un camión).
+d$vehiculo <- grepl("VEHICUL|CAMION|AMBULANCIA|\\bBUS(ES)?\\b|MINIBUS|FURGON|MAQUINARIA|RETROEXCAVADORA|MOTONIVELADORA|EQUIPOS? ", N)
+d$estudio  <- d$proceso %in% c("ESTUDIO", "DIAGNOSTICO", "ACTUALIZACION", "ANALISIS", "INVESTIGACION", "PROSPECCION", "LEVANTAMIENTO")
 num <- function(x) suppressWarnings(as.numeric(x))
 
 # 4. Una fila por obra -----------------------------------------------------------------------
@@ -133,7 +139,8 @@ todas <- d %>%
   filter(!is.na(cut)) %>%
   arrange(EBI_CODIGO, anio) %>%
   group_by(EBI_CODIGO) %>%
-  summarise(anio = first(anio), cut = first(cut), tipo = first(tipo), .groups = "drop")
+  summarise(anio = first(anio), cut = first(cut), tipo = first(tipo), vehiculo = first(vehiculo),
+            estudio = first(estudio), .groups = "drop")
 panel_todas <- todas %>%
   count(cut, anio, tipo) %>%
   pivot_wider(names_from = tipo, values_from = n, names_prefix = "n_", values_fill = 0) %>%
@@ -143,9 +150,18 @@ panel_todas <- todas %>%
   arrange(cut, anio)
 cat("\nTodas las obras municipales:", nrow(todas), "\n"); print(table(todas$tipo))
 
+# Variantes para la robustez: obras sin vehículos ni equipos, y estudios.
+panel_robustez <- todas %>%
+  group_by(cut, anio) %>%
+  summarise(n_nueva = sum(tipo == "nueva" & !vehiculo), n_mejoramiento = sum(tipo == "mejoramiento" & !vehiculo),
+            n_vehiculos = sum(tipo %in% c("nueva", "mejoramiento") & vehiculo), n_estudio = sum(estudio), .groups = "drop") %>%
+  right_join(expand_grid(cut = cuts$cut, anio = anios), by = c("cut", "anio")) %>%
+  mutate(across(starts_with("n_"), ~ coalesce(.x, 0L))) %>% arrange(cut, anio)
+
 write_csv(obras, file.path(salida, "bip_ep_obras.csv.gz"))
 write_csv(panel, file.path(salida, "bip_ep_panel_comuna_anio.csv"))
 write_csv(muestra, file.path(salida, "bip_ep_muestra_revision.csv"))
 write_csv(panel_todas, file.path(salida, "bip_todas_panel_comuna_anio.csv"))
+write_csv(panel_robustez, file.path(salida, "bip_robustez_panel_comuna_anio.csv"))
 cat("\nEscrito en", salida, ": bip_ep_obras.csv.gz, bip_ep_panel_comuna_anio.csv (", nrow(panel),
     "filas), bip_ep_muestra_revision.csv, bip_todas_panel_comuna_anio.csv\n")
