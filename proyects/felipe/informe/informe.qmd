@@ -304,7 +304,7 @@ Cada hipótesis depende de ciertas condiciones, que se resumen en la @tbl-condic
 
 Un coeficiente no significativo no basta para contradecir una hipótesis. Si su intervalo de confianza es estrecho y está en torno a cero, los datos indican que el efecto es nulo o muy pequeño. Si el intervalo es amplio e incluye el cero, la estimación es inconclusa, porque los datos son compatibles tanto con la ausencia de efecto como con efectos de tamaño importante. No se fijó de antemano desde qué tamaño un efecto es relevante, así que en los resultados se informa qué magnitudes descarta cada intervalo.
 
-H1, H2 y H3 se formularon antes de estimar. H4 y el umbral de visibilidad que da origen a H3a se desarrollaron después de ver los primeros resultados. Por eso H4 se trata como exploratoria, y un resultado a favor de H3a debe leerse con cautela.
+H1, H2 y H3 se formularon antes de estimar. H3 se planteó al comienzo solo en la dirección de H3b. H4 y el umbral de visibilidad que da origen a H3a se desarrollaron después de ver los primeros resultados. Por eso H4 se trata como exploratoria, y un resultado a favor de H3a debe leerse con cautela.
 
 El modelo permite además otras pruebas, que se presentan en el Apéndice B. La principal examina si las diferencias entre alcaldes cambian según su seguridad electoral. Las otras consideran la visibilidad de las obras, el calendario electoral y los estudios que no se inauguran.
 
@@ -542,7 +542,13 @@ Por último, no se observa la coalición de cada alcalde. Si los impedidos cuida
 
 Poder reelegirse cambia los incentivos de los alcaldes para construir y mantener espacios públicos. Según el modelo, un horizonte político más corto reduce el incentivo a mantener, porque los beneficios llegan después, pero su efecto sobre la construcción es ambiguo. Un alcalde impedido de repostular pierde el beneficio electoral de inaugurar y, al mismo tiempo, deja de asumir personalmente parte de las obligaciones futuras de una obra nueva. Cuál de las dos fuerzas pesa más depende de la visibilidad electoral de los proyectos y de lo que cuesten después.
 
+El modelo muestra además que inaugurar y mantener pueden ser actividades complementarias. Cuando una obra aumenta la probabilidad de reelección, también aumenta el incentivo a mantener lo existente. Que ambas actividades se refuercen o compitan depende de cuánto pesa ese beneficio electoral frente a los recursos que comparten.
+
 En las comunas chilenas estudiadas no se detectaron cambios estadísticamente significativos asociados a la imposibilidad de repostular, ni en el gasto contratado de mantención ni en la cantidad o composición de las postulaciones. Con esta evidencia no se puede establecer qué mecanismo predomina, ni explicar por sí sola el eventual desequilibrio entre inversión y mantención. Para avanzar habría que seguir proyectos individuales desde su formulación hasta su operación, con datos sobre sus fuentes de financiamiento, fechas de inauguración, características de diseño y costos efectivos de mantención. Así se podría estudiar hasta qué punto las decisiones políticas de hoy condicionan la capacidad futura de los municipios para conservar su infraestructura.
+
+En definitiva, que inaugurar y mantener sean decisiones rivales o complementarias depende, al menos en el modelo, de las condiciones políticas y financieras bajo las cuales se toman.
+
+\newpage
 
 # Reproducibilidad {#sec-reproducir .unnumbered}
 
@@ -554,8 +560,6 @@ quarto render informe/informe.qmd
 ```
 
 Las fuentes originales del BIP (330 MB) y del Servel (140 MB) no están en el repositorio por su tamaño. El archivo `README.md` indica de dónde descargarlas y qué hace cada script.
-
-\newpage
 
 # Referencias {.unnumbered}
 
